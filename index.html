@@ -1582,12 +1582,32 @@ ${d.coreMessage || d.overviewNote || ''}
 ${versesText}`;
     }
 
-    // Share on WhatsApp
+    // Share on WhatsApp (copies full reflection + safely shortens URL so WhatsApp never drops it)
     shareWhatsappBtn.addEventListener('click', () => {
       if (!currentReflection) return;
-      const text = formatReflectionText(currentReflection);
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      const fullText = formatReflectionText(currentReflection);
+
+      // Backup: copy the full reflection to clipboard automatically
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = fullText.replace(/\*/g, '');
+      tempTextarea.setAttribute('readonly', '');
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.left = '-9999px';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(tempTextarea);
+
+      // Keep the WhatsApp URL safely under length limits so text always pre-fills
+      const MAX_WA_LEN = 1200;
+      const appLink = '\n\nRead full reflection: https://shabadarth.vercel.app';
+      const waText = fullText.length > MAX_WA_LEN
+        ? fullText.slice(0, MAX_WA_LEN).trimEnd() + '...\n(Full reflection copied to clipboard)' + appLink
+        : fullText + appLink;
+
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(waText)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('Opening WhatsApp (full text also copied)');
     });
 
     // Copy to Clipboard (using execCommand for iFrame compatibility)
