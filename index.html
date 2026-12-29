@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShabadArth — Detailed Gurbani Meanings &amp; Real-Life Reflections</title>
+  <meta name="description" content="A free, non-profit seva project to understand Gurbani deeply with line-by-line Arth, Bhav Arth, Rahao highlighting, and real-life reflections in English, Hindi, Punjabi &amp; Hinglish.">
+  <!-- Open Graph / WhatsApp Link Preview Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ShabadArth — Detailed Gurbani Meanings &amp; Real-Life Reflections">
+  <meta property="og:description" content="Free, non-profit seva tool for line-by-line Gurbani Arth, Bhav Arth, Rahao highlights, and daily reflections in English, Hindi, Punjabi &amp; Hinglish.">
+  <meta property="og:image" content="./icon.png">
+  <meta name="theme-color" content="#1C2E4A">
+  <!-- App Icon / Favicon (save your chosen image as icon.png next to index.html) -->
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Inter & Lora for serene editorial contrast -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Strict Three-Color Palette Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            navy: '#1C2E4A',
+            saffron: '#D97706',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Lora', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth subtle scroll and custom scrollbar using strictly the 3 palette colors */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF6F0;
+      color: #1C2E4A;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(28, 46, 74, 0.05);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(28, 46, 74, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(217, 119, 6, 0.6);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-cream text-navy font-sans antialiased min-h-screen flex flex-col selection:bg-saffron/20 selection:text-navy">
+
+  <!-- Peaceful Top Header -->
+  <header class="w-full border-b border-navy/10 bg-cream/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <!-- ShabadArth Crest Emblem (uses ./icon.png when deployed, falls back cleanly to inline SVG in preview) -->
+        <div class="w-11 h-11 rounded-2xl bg-navy border border-saffron/60 flex items-center justify-center shadow-sm shrink-0 overflow-hidden relative">
+          <img
+            src="./icon.png"
+            alt="ShabadArth logo"
+            class="w-full h-full object-cover"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <svg
+            class="hidden w-7 h-7"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <!-- Sacred Dome Silhouette -->
+            <path d="M32 10C28 16 22 18 22 25H42C42 18 36 16 32 10Z" stroke="#D97706" stroke-width="2" stroke-linejoin="round" fill="rgba(217,119,6,0.18)"/>
+            <line x1="32" y1="6" x2="32" y2="10" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+            <!-- Soft Flame -->
+            <path d="M32 27C30 30.5 29.5 32.5 32 35C34.5 32.5 34 30.5 32 27Z" fill="#FAF6F0"/>
+            <!-- Open Pothi Sahib -->
+            <path d="M16 44C21 41 27 41 32 45C37 41 43 41 48 44V35C43 32 37 32 32 36C27 32 21 32 16 35V44Z" stroke="#FAF6F0" stroke-width="2" stroke-linejoin="round" fill="rgba(250,246,240,0.15)"/>
+            <line x1="32" y1="36" x2="32" y2="45" stroke="#FAF6F0" stroke-width="1.8"/>
+            <!-- Rehal Stand -->
+            <path d="M22 54L32 47L42 54" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-navy leading-none flex items-baseline gap-2">
+            <span>Shabad<span class="text-saffron">Arth</span></span>
+            <span class="text-sm sm:text-base font-medium text-navy/70" lang="hi">शब्दार्थ</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-navy/65 mt-0.5 leading-snug">
+            Detailed Gurbani Meanings &amp; Real-Life Reflections
+          </p>
+        </div>
+      </div>
+
+      <!-- Saved Reflections Drawer Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Session API Key Toggle (never hardcoded) -->
+        <button
+          id="apiKeyToggleBtn"
+          type="button"
+          title="Configure Gemini API key for this session"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-navy/15 bg-cream hover:border-saffron hover:bg-saffron/5 text-navy text-xs sm:text-sm font-medium transition-colors cursor-pointer shrink-0"
+        >
+          <span id="apiKeyDot" class="w-2 h-2 rounded-full bg-navy/30"></span>
+          <span id="apiKeyBtnLabel" class="hidden sm:inline">API Key</span>
+        </button>
+
+        <!-- Font Size Controls (A- / A+) -->
+        <div class="inline-flex items-center rounded-xl border border-navy/15 bg-cream overflow-hidden" role="group" aria-label="Font size controls">
+          <button
+            id="fontDecBtn"
+            type="button"
+            title="Decrease text size"
+            class="px-2.5 py-2 text-xs font-semibold text-navy hover:bg-saffron/10 hover:text-saffron transition-colors cursor-pointer"
+          >
+            A-
+          </button>
+          <span class="w-px h-4 bg-navy/15"></span>
+          <button
+            id="fontIncBtn"
+            type="button"
+            title="Increase text size"
+            class="px-2.5 py-2 text-xs font-semibold text-navy hover:bg-saffron/10 hover:text-saffron transition-colors cursor-pointer"
+          >
+            A+
+          </button>
+        </div>
+
+        <button
+          id="openJournalBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-navy/15 bg-cream hover:border-saffron hover:bg-saffron/5 text-navy text-xs sm:text-sm font-medium transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4 text-saffron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="journalCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-navy/10 text-navy text-xs font-semibold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+    <!-- Intro Copy -->
+    <section class="text-center max-w-2xl mx-auto space-y-2">
+      <p class="text-xs uppercase tracking-[0.2em] font-semibold text-saffron">
+        Daily Shabad Vichar
+      </p>
+      <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-navy leading-snug">
+        Understand Gurbani deeply, in the language your heart speaks.
+      </h2>
+      <p class="text-sm sm:text-base text-navy/65">
+        Paste a Shabad, Gurmukhi/transliterated line, or partial keyword to receive a detailed line-by-line meaning and practical real-life reflections.
+      </p>
+      <div class="pt-1">
+        <button
+          id="aboutGuideToggleBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="aboutGuidePanel"
+          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-navy hover:text-saffron transition-colors cursor-pointer"
+        >
+          <span>Why ShabadArth? Challenges, Solutions &amp; How to Use</span>
+          <span id="aboutGuideChevron" aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Collapsible Purpose, Sangat Challenges & How-to-Use Guide -->
+    <section id="aboutGuidePanel" class="hidden rounded-2xl border border-navy/15 bg-cream shadow-sm p-5 sm:p-7 space-y-6 animate-fade-up">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-navy/12 bg-navy/[0.02] p-4 space-y-1.5">
+          <p class="text-xs uppercase tracking-[0.16em] font-semibold text-saffron">
+            What ShabadArth Resolves
+          </p>
+          <p class="text-sm text-navy/85 leading-relaxed">
+            It bridges the gap between listening to a Shabad (at home, in Sangat, or on YouTube) and truly understanding its message—turning poetic Gurbani into clear <em>Arth</em>, <em>Bhav Arth</em>, and calm daily action.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-navy/12 bg-navy/[0.02] p-4 space-y-1.5">
+          <p class="text-xs uppercase tracking-[0.16em] font-semibold text-saffron">
+            Challenges Sangat Faces Today
+          </p>
+          <ul class="text-sm text-navy/85 leading-relaxed space-y-1 list-disc list-inside">
+            <li>Unfamiliar Gurmukhi vocabulary or archaic Punjabi phrasing.</li>
+            <li>Language barriers across younger generations and global Sangat.</li>
+            <li>Missing the central <em>Rahao</em> theme or full context of a Shabad.</li>
+            <li>Difficulty applying timeless wisdom to modern stress, work, and family.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-saffron/40 bg-saffron/[0.06] p-4 space-y-1.5">
+        <p class="text-xs uppercase tracking-[0.16em] font-semibold text-saffron">
+          How ShabadArth Helps
+        </p>
+        <p class="text-sm text-navy/85 leading-relaxed">
+          ShabadArth pairs Romanized transliteration and <em>Rahao</em> highlighting with full <em>Saransh</em>, verse-by-verse <em>Arth</em> &amp; <em>Bhav Arth</em>, four-language switching (English, Hindi, Punjabi, Hinglish), audio read-aloud, a local Reflections journal, and one-tap WhatsApp sharing.
+        </p>
+      </div>
+
+      <div class="space-y-2.5">
+        <p class="text-xs uppercase tracking-[0.16em] font-semibold text-navy/70">
+          How to Use ShabadArth
+        </p>
+        <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+          <li class="rounded-xl border border-navy/12 bg-navy/[0.02] p-3.5 space-y-1">
+            <span class="text-xs font-bold text-saffron">1. Choose Language</span>
+            <p class="text-navy/80 text-xs leading-relaxed">Pick English, Hindi, Punjabi, or Hinglish—or switch later on any result.</p>
+          </li>
+          <li class="rounded-xl border border-navy/12 bg-navy/[0.02] p-3.5 space-y-1">
+            <span class="text-xs font-bold text-saffron">2. Paste or Pick</span>
+            <p class="text-navy/80 text-xs leading-relaxed">Paste a Shabad line, tap a quick-load sample, or try Shabad of the Day.</p>
+          </li>
+          <li class="rounded-xl border border-navy/12 bg-navy/[0.02] p-3.5 space-y-1">
+            <span class="text-xs font-bold text-saffron">3. Reflect &amp; Listen</span>
+            <p class="text-navy/80 text-xs leading-relaxed">Read the <em>Rahao</em>, full <em>Saransh</em>, line-by-line meanings, and real-life notes.</p>
+          </li>
+          <li class="rounded-xl border border-navy/12 bg-navy/[0.02] p-3.5 space-y-1">
+            <span class="text-xs font-bold text-saffron">4. Save &amp; Share</span>
+            <p class="text-navy/80 text-xs leading-relaxed">Save to your journal or share directly with family on WhatsApp.</p>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Non-Profit Seva, Limitations, Privacy & Feedback Note -->
+      <div class="rounded-xl border border-navy/12 bg-navy/[0.03] p-4 space-y-2 text-xs sm:text-sm text-navy/80 leading-relaxed">
+        <p class="text-xs uppercase tracking-[0.16em] font-semibold text-navy">
+          Non-Profit Seva &amp; Limitations
+        </p>
+        <p>
+          ShabadArth is a humble, <strong>free, non-profit seva project</strong> created to support daily Gurbani reflection. Because meanings are AI-assisted, there may occasionally be limitations in phrasing, transliteration, or <em>Ang</em> references—please always verify with Sri Guru Granth Sahib Ji and trusted scholars.
+        </p>
+        <p>
+          <strong>Privacy:</strong> Your Saved Reflections stay strictly in your own browser (<code class="font-mono text-xs">localStorage</code>) and are never sent to any database.
+        </p>
+        <p>
+          For any suggestions, corrections, or feedback, please email:
+          <a href="mailto:shabadarth.seva@gmail.com?subject=ShabadArth%20Feedback%20%2F%20Correction" class="font-semibold text-saffron hover:underline">shabadarth.seva@gmail.com</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Single Clean Search / Input Card -->
+    <section class="rounded-2xl border border-navy/15 bg-cream shadow-sm overflow-hidden">
+      <!-- Collapsible Session API Key Bar (stored in sessionStorage only) -->
+      <div id="apiKeyPanel" class="hidden border-b border-navy/10 bg-navy/[0.03] px-5 sm:px-7 py-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="geminiApiKeyInput" class="text-xs font-semibold uppercase tracking-[0.14em] text-navy">
+            Gemini API Key (Session Only — Not Hardcoded)
+          </label>
+          <span id="apiKeyStatusText" class="text-xs text-navy/60">Using Demo Preview</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            id="geminiApiKeyInput"
+            type="password"
+            autocomplete="off"
+            placeholder="Paste your Gemini API key (AIza...)"
+            class="flex-1 rounded-xl border border-navy/20 bg-cream px-3.5 py-2 text-sm text-navy placeholder:text-navy/40 focus:outline-none focus:ring-2 focus:ring-saffron/40 focus:border-saffron"
+          />
+          <button
+            id="saveApiKeyBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-navy hover:bg-navy/90 text-cream text-xs sm:text-sm font-semibold transition-colors cursor-pointer shrink-0"
+          >
+            Use Key
+          </button>
+          <button
+            id="clearApiKeyBtn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl border border-navy/20 bg-cream hover:border-saffron hover:text-saffron text-navy text-xs sm:text-sm font-medium transition-colors cursor-pointer shrink-0"
+          >
+            Clear
+          </button>
+        </div>
+        <p class="text-[11px] text-navy/55 leading-relaxed">
+          Saved only in <code class="font-mono">sessionStorage</code> for this browser tab and cleared when you close it. For public production hosting, proxy requests through a backend serverless function instead.
+        </p>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-5">
+
+        <!-- Prominent Language Selector -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-xs uppercase tracking-[0.16em] font-semibold text-navy/70">
+              Choose Explanation Language
+            </label>
+            <span id="selectedLangHint" class="text-xs font-medium text-saffron">
+              Selected: Hinglish
+            </span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="radiogroup" aria-label="Explanation Language">
+            <button
+              type="button"
+              data-lang="English"
+              class="lang-btn py-2.5 px-3 rounded-xl border text-sm font-semibold transition-all cursor-pointer border-navy/15 bg-navy/[0.03] text-navy/75 hover:border-saffron hover:text-navy"
+            >
+              English
+            </button>
+            <button
+              type="button"
+              data-lang="Hindi"
+              class="lang-btn py-2.5 px-3 rounded-xl border text-sm font-semibold transition-all cursor-pointer border-navy/15 bg-navy/[0.03] text-navy/75 hover:border-saffron hover:text-navy"
+            >
+              Hindi (हिन्दी)
+            </button>
+            <button
+              type="button"
+              data-lang="Punjabi"
+              class="lang-btn py-2.5 px-3 rounded-xl border text-sm font-semibold transition-all cursor-pointer border-navy/15 bg-navy/[0.03] text-navy/75 hover:border-saffron hover:text-navy"
+            >
+              Punjabi (ਪੰਜਾਬੀ)
+            </button>
+            <button
+              type="button"
+              data-lang="Hinglish"
+              class="lang-btn py-2.5 px-3 rounded-xl border text-sm font-semibold transition-all cursor-pointer border-saffron bg-saffron text-cream shadow-sm"
+            >
+              Hinglish
+            </button>
+          </div>
+        </div>
+
+        <!-- Shabad Text / Keyword Input -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="shabadInput" class="text-sm font-semibold text-navy">
+              Search or Paste Shabad <span class="font-normal text-navy/55">(Gurmukhi, Hindi, English, or keyword)</span>
+            </label>
+            <button
+              id="clearTextBtn"
+              type="button"
+              class="text-xs font-medium text-navy/55 hover:text-saffron transition-colors cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
+          <textarea
+            id="shabadInput"
+            rows="4"
+            placeholder="Paste a Shabad, Gurmukhi/transliterated line, or a partial phrase/keyword (e.g., Dukh Parhar Sukh Ghar Lai Jaye, Dukh Bhanjani, Mera Vaid Guru Govinda)..."
+            class="w-full rounded-xl border border-navy/20 bg-cream px-4 py-3 text-sm sm:text-base text-navy placeholder:text-navy/40 focus:outline-none focus:ring-2 focus:ring-saffron/40 focus:border-saffron transition-all resize-y leading-relaxed"
+          ></textarea>
+        </div>
+
+        <!-- Quick-Load Sample Shabad Buttons -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-medium text-navy/60">Quick-load a Shabad:</p>
+            <button
+              id="dailyShabadBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-saffron/50 bg-saffron/10 hover:bg-saffron hover:text-cream text-xs font-semibold text-saffron transition-colors cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+              </svg>
+              Shabad of the Day
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-sample="parhar"
+              class="sample-btn px-3 py-1.5 rounded-lg border border-navy/15 bg-navy/[0.03] hover:border-saffron hover:bg-saffron/10 text-xs font-medium text-navy transition-colors cursor-pointer"
+            >
+              Dukh Parhar Sukh Ghar Lai Jaye
+            </button>
+            <button
+              type="button"
+              data-sample="aad"
+              class="sample-btn px-3 py-1.5 rounded-lg border border-navy/15 bg-navy/[0.03] hover:border-saffron hover:bg-saffron/10 text-xs font-medium text-navy transition-colors cursor-pointer"
+            >
+              Aad Sach Jugaad Sach
+            </button>
+            <button
+              type="button"
+              data-sample="dukh"
+              class="sample-btn px-3 py-1.5 rounded-lg border border-navy/15 bg-navy/[0.03] hover:border-saffron hover:bg-saffron/10 text-xs font-medium text-navy transition-colors cursor-pointer"
+            >
+              Dukh Bhanjani
+            </button>
+            <button
+              type="button"
+              data-sample="lakh"
+              class="sample-btn px-3 py-1.5 rounded-lg border border-navy/15 bg-navy/[0.03] hover:border-saffron hover:bg-saffron/10 text-xs font-medium text-navy transition-colors cursor-pointer"
+            >
+              Lakh Khushian Patshahian
+            </button>
+            <button
+              type="button"
+              data-sample="vaid"
+              class="sample-btn px-3 py-1.5 rounded-lg border border-navy/15 bg-navy/[0.03] hover:border-saffron hover:bg-saffron/10 text-xs font-medium text-navy transition-colors cursor-pointer"
+            >
+              Mera Vaid Guru Govinda
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Validation / Error Banner -->
+        <div id="statusBanner" class="hidden rounded-xl border border-saffron/40 bg-saffron/10 px-4 py-3 text-sm text-navy flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-saffron shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+          <span id="statusBannerText"></span>
+        </div>
+
+        <!-- Primary Action Button -->
+        <div class="pt-1">
+          <button
+            id="explainBtn"
+            type="button"
+            class="w-full py-3.5 px-6 rounded-xl bg-navy hover:bg-navy/92 active:scale-[0.99] text-cream font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            <svg id="explainIcon" class="w-5 h-5 text-saffron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z"/>
+            </svg>
+            <svg id="explainSpinner" class="hidden w-5 h-5 animate-spin text-saffron" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+            <span id="explainBtnText">Get Detailed Meaning</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Disambiguation Confirmation Section (Shown when input matches multiple Shabads) -->
+    <section id="disambiguationSection" class="hidden space-y-4 animate-fade-up">
+      <div class="rounded-2xl border border-saffron/50 bg-saffron/[0.06] p-5 sm:p-6 space-y-4">
+        <div class="space-y-1">
+          <p class="text-xs uppercase tracking-[0.18em] font-semibold text-saffron">
+            Multiple Shabads Found
+          </p>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy">
+            Which Shabad are you referring to?
+          </h3>
+          <p class="text-sm text-navy/70">
+            Please select the Shabad you meant, and ShabadArth will share its full detailed meaning in <span id="disambigLangLabel" class="font-semibold text-navy"></span>.
+          </p>
+        </div>
+        <div id="disambiguationList" class="grid grid-cols-1 gap-3">
+          <!-- Candidate cards populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="hidden space-y-5 animate-fade-up">
+      <!-- Action Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h3 class="font-serif text-xl font-bold text-navy flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-saffron"></span>
+          Detailed Shabad Reflection
+        </h3>
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Listen / Read Aloud -->
+          <button
+            id="listenBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-navy/20 bg-cream hover:border-saffron hover:text-saffron text-xs sm:text-sm font-medium text-navy transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-saffron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"/>
+            </svg>
+            <span id="listenBtnLabel">Listen</span>
+          </button>
+
+          <!-- Share on WhatsApp -->
+          <button
+            id="shareWhatsappBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-saffron bg-saffron hover:bg-saffron/90 text-xs sm:text-sm font-semibold text-cream transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.42 1.31-1.95 1.39-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+            </svg>
+            <span>Share on WhatsApp</span>
+          </button>
+
+          <!-- Copy -->
+          <button
+            id="copyReflectionBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-navy/20 bg-cream hover:border-saffron hover:text-saffron text-xs sm:text-sm font-medium text-navy transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            <span id="copyBtnLabel">Copy</span>
+          </button>
+
+          <!-- Save to Reflections -->
+          <button
+            id="saveJournalBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy hover:bg-navy/90 text-xs sm:text-sm font-medium text-cream transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-saffron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+            </svg>
+            <span id="saveBtnLabel">Save to Reflections</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. Shabad Reference Card -->
+      <article class="rounded-2xl border border-navy/15 bg-navy text-cream p-5 sm:p-6 shadow-sm space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs uppercase tracking-[0.18em] font-semibold text-saffron">
+            Shabad Reference
+          </p>
+          <div class="flex items-center gap-2">
+            <span id="demoModeBadge" class="hidden inline-block px-2.5 py-0.5 rounded-full bg-saffron/20 border border-saffron/50 text-cream text-[11px] font-semibold">Demo Preview (Hinglish)</span>
+            <span id="resLanguageBadge" class="inline-block px-2.5 py-0.5 rounded-full border border-saffron/60 text-saffron text-xs font-semibold"></span>
+          </div>
+        </div>
+        <h4 id="resTitle" class="font-serif text-xl sm:text-2xl font-bold leading-snug"></h4>
+        <p id="resSource" class="text-xs sm:text-sm text-cream/80 font-medium tracking-wide pt-0.5"></p>
+
+        <!-- One-Click Language Switcher for Current Result -->
+        <div class="pt-3 mt-3 border-t border-cream/15 flex flex-wrap items-center gap-2">
+          <span class="text-xs text-cream/70 font-medium mr-1">Switch language:</span>
+          <button type="button" data-res-lang="English" class="res-lang-btn px-2.5 py-1 rounded-lg border border-cream/25 text-xs font-semibold text-cream/85 hover:border-saffron hover:text-saffron transition-colors cursor-pointer">English</button>
+          <button type="button" data-res-lang="Hindi" class="res-lang-btn px-2.5 py-1 rounded-lg border border-cream/25 text-xs font-semibold text-cream/85 hover:border-saffron hover:text-saffron transition-colors cursor-pointer">Hindi</button>
+          <button type="button" data-res-lang="Punjabi" class="res-lang-btn px-2.5 py-1 rounded-lg border border-cream/25 text-xs font-semibold text-cream/85 hover:border-saffron hover:text-saffron transition-colors cursor-pointer">Punjabi</button>
+          <button type="button" data-res-lang="Hinglish" class="res-lang-btn px-2.5 py-1 rounded-lg border border-cream/25 text-xs font-semibold text-cream/85 hover:border-saffron hover:text-saffron transition-colors cursor-pointer">Hinglish</button>
+        </div>
+      </article>
+
+      <!-- 2. Overall Meaning (Saransh) -->
+      <article class="rounded-2xl border border-saffron/40 bg-saffron/[0.06] p-5 sm:p-6 shadow-sm space-y-2.5">
+        <p class="text-xs uppercase tracking-[0.18em] font-semibold text-saffron">
+          Overall Meaning &middot; Saransh
+        </p>
+        <p id="resCoreMessage" class="text-sm sm:text-base text-navy/90 leading-relaxed whitespace-pre-line"></p>
+      </article>
+
+      <!-- 3. Pankti-by-Pankti Arth & Bhav Arth -->
+      <article class="rounded-2xl border border-navy/15 bg-cream p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="space-y-1">
+          <p class="text-xs uppercase tracking-[0.18em] font-semibold text-saffron">
+            Pankti-by-Pankti Arth &amp; Bhav Arth
+          </p>
+          <p class="text-xs text-navy/60">
+            Original Gurbani, Romanized transliteration, literal <em>Arth</em>, and spiritual <em>Bhav Arth</em>.
+          </p>
+        </div>
+        <div id="resVersesContainer" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </article>
+
+      <!-- Humble Gurbani Verification Disclaimer -->
+      <p class="text-center text-xs text-navy/55 pt-1 leading-relaxed">
+        AI-assisted reflection created with humility — please cross-check Gurbani text and meanings with Sri Guru Granth Sahib Ji.
+      </p>
+    </section>
+  </main>
+
+  <!-- Saved Reflections Drawer Backdrop -->
+  <div id="journalBackdrop" class="hidden fixed inset-0 bg-navy/40 backdrop-blur-xs z-40 transition-opacity"></div>
+
+  <!-- Saved Reflections Slide-Over Drawer -->
+  <aside
+    id="journalDrawer"
+    aria-label="Saved Reflections Journal"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-cream border-l border-navy/15 shadow-xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+  >
+    <div class="px-5 py-4 border-b border-navy/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-lg font-bold text-navy">Saved Reflections</h3>
+        <p class="text-xs text-navy/55">Your personal ShabadArth journal (stored locally)</p>
+      </div>
+      <button
+        id="closeJournalBtn"
+        type="button"
+        class="p-2 rounded-lg text-navy/60 hover:text-navy hover:bg-navy/5 transition-colors cursor-pointer"
+        aria-label="Close Saved Reflections"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="journalListContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <!-- Subtle Footer -->
+  <footer class="w-full border-t border-navy/10 py-6 mt-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-1.5">
+      <p class="font-serif text-sm text-navy/70">
+        Made with humility &amp; reverence for daily reflection.
+      </p>
+      <p class="text-xs text-navy/55 leading-relaxed">
+        Non-profit <em>seva</em> project &middot; AI-assisted reflections may have limitations; please verify with Sri Guru Granth Sahib Ji.
+      </p>
+      <p class="text-xs text-navy/55">
+        Any suggestions, corrections, or feedback? Email
+        <a href="mailto:shabadarth.seva@gmail.com?subject=ShabadArth%20Feedback%20%2F%20Correction" class="font-medium text-saffron hover:underline">shabadarth.seva@gmail.com</a>
+      </p>
+      <p class="text-[11px] text-navy/45">
+        Saved Reflections stay privately in your browser &middot; ShabadArth
+      </p>
+      <div class="pt-2">
+        <button
+          id="runQaBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-navy/15 text-[11px] font-medium text-navy/60 hover:border-saffron hover:text-saffron transition-colors cursor-pointer"
+        >
+          Run Self-Test (QA)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Built-In Zero-Install QA Test Report Modal -->
+  <div id="qaModal" class="hidden fixed inset-0 bg-navy/45 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl border border-navy/20 bg-cream shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="px-5 py-4 border-b border-navy/10 flex items-center justify-between bg-navy text-cream">
+        <div>
+          <h3 class="font-serif text-lg font-bold">ShabadArth Self-Test Report</h3>
+          <p id="qaSummary" class="text-xs text-cream/75">Running automated checks...</p>
+        </div>
+        <button
+          id="closeQaBtn"
+          type="button"
+          class="p-1.5 rounded-lg text-cream/70 hover:text-cream hover:bg-cream/10 transition-colors cursor-pointer"
+          aria-label="Close QA Report"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="qaResultsList" class="p-5 overflow-y-auto space-y-2.5 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-xl bg-navy text-cream text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50"
+  ></div>
+
+  <script>
+    // =========================================================================
+    // 1. Sample Shabads & Application State
+    // =========================================================================
+    const SAMPLE_SHABADS = {
+      parhar: `ਗਾਵੀਐ ਸੁਣੀਐ ਮਨਿ ਰਖੀਐ ਭਾਉ ॥
+ਦੁਖੁ ਪਰਹਰਿ ਸੁਖੁ ਘਰਿ ਲੈ ਜਾਇ ॥
+ਗੁਰਮੁਖਿ ਨਾਦੰ ਗੁਰਮੁਖਿ ਵੇਦੰ ਗੁਰਮੁਖਿ ਰਹਿਆ ਸਮਾਈ ॥
+
+(Gaaveeai Suneeai Man Rakheeai Bhaao.
+Dukh Parhar Sukh Ghar Lai Jaae.)`,
+      aad: `ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥
+ਹੈ ਭੀ ਸਚੁ ਨਾਨਕ ਹੋਸੀ ਭੀ ਸਚੁ ॥੧॥
+
+(Aad Sach Jugaad Sach. Hai Bhi Sach Nanak Hosi Bhi Sach.)`,
+      dukh: `ਦੁਖ ਭੰਜਨੁ ਤੇਰਾ ਨਾਮੁ ਜੀ ਦੁਖ ਭੰਜਨੁ ਤੇਰਾ ਨਾਮੁ ॥
+ਆਠ ਪਹਰ ਆਰਾਧੀਐ ਪੂਰਨ ਸਤਿਗੁਰ ਗਿਆਨੁ ॥੧॥
+
+(Dukh Bhanjan Tera Naam Ji, Dukh Bhanjan Tera Naam.
+Aath Pehar Aaradhiye, Puran Satgur Giyan.)`,
+      lakh: `ਲਖ ਖੁਸੀਆ ਪਾਤਿਸਾਹੀਆ ਜੇ ਸਤਿਗੁਰੁ ਨਦਰਿ ਕਰੇਇ ॥
+ਨਿਮਖ ਏਕ ਹਰਿ ਨਾਮੁ ਦੇਇ ਮੇਰਾ ਮਨੁ ਤਨੁ ਸੀਤਲੁ ਹੋਇ ॥
+
+(Lakh Khushian Patshahian Je Satgur Nadar Karei.
+Nimakh Ek Har Naam Dei Mera Man Tan Seetal Hoye.)`,
+      vaid: `ਮੇਰਾ ਵੈਦੁ ਗੁਰੂ ਗੋਵਿੰਦਾ ॥
+ਹਰਿ ਹਰਿ ਨਾਮੁ ਅਉਖਧੁ ਮੁਖਿ ਦੇਵੈ ਕਾਟੈ ਜਮ ਕੀ ਫੰਧਾ ॥੧॥
+
+(Mera Vaid Guru Govinda.
+Har Har Naam Aukhadh Mukh Deve Kaate Jam Ki Fandha.)`
+    };
+
+    const STORAGE_KEY = 'shabadsathi_saved_reflections_v2';
+    const SESSION_API_KEY_STORAGE = 'shabadarth_gemini_api_key_session';
+    let selectedLanguage = 'Hinglish';
+    let currentReflection = null;
+
+    // DOM Elements
+    const aboutGuideToggleBtn = document.getElementById('aboutGuideToggleBtn');
+    const aboutGuidePanel = document.getElementById('aboutGuidePanel');
+    const aboutGuideChevron = document.getElementById('aboutGuideChevron');
+    const apiKeyToggleBtn = document.getElementById('apiKeyToggleBtn');
+    const apiKeyDot = document.getElementById('apiKeyDot');
+    const apiKeyBtnLabel = document.getElementById('apiKeyBtnLabel');
+    const apiKeyPanel = document.getElementById('apiKeyPanel');
+    const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
+    const saveApiKeyBtn = document.getElementById('saveApiKeyBtn');
+    const clearApiKeyBtn = document.getElementById('clearApiKeyBtn');
+    const apiKeyStatusText = document.getElementById('apiKeyStatusText');
+    const langButtons = document.querySelectorAll('.lang-btn');
+    const selectedLangHint = document.getElementById('selectedLangHint');
+    const shabadInput = document.getElementById('shabadInput');
+    const clearTextBtn = document.getElementById('clearTextBtn');
+    const statusBanner = document.getElementById('statusBanner');
+    const statusBannerText = document.getElementById('statusBannerText');
+    const explainBtn = document.getElementById('explainBtn');
+    const explainIcon = document.getElementById('explainIcon');
+    const explainSpinner = document.getElementById('explainSpinner');
+    const explainBtnText = document.getElementById('explainBtnText');
+
+    // Disambiguation Section
+    const disambiguationSection = document.getElementById('disambiguationSection');
+    const disambigLangLabel = document.getElementById('disambigLangLabel');
+    const disambiguationList = document.getElementById('disambiguationList');
+
+    // Results Section
+    const resultsSection = document.getElementById('resultsSection');
+    const demoModeBadge = document.getElementById('demoModeBadge');
+    const resLanguageBadge = document.getElementById('resLanguageBadge');
+    const resTitle = document.getElementById('resTitle');
+    const resSource = document.getElementById('resSource');
+    const resVersesContainer = document.getElementById('resVersesContainer');
+    const resCoreMessage = document.getElementById('resCoreMessage');
+
+    // Action & Drawer Elements
+    const fontDecBtn = document.getElementById('fontDecBtn');
+    const fontIncBtn = document.getElementById('fontIncBtn');
+    const dailyShabadBtn = document.getElementById('dailyShabadBtn');
+    const listenBtn = document.getElementById('listenBtn');
+    const listenBtnLabel = document.getElementById('listenBtnLabel');
+    const shareWhatsappBtn = document.getElementById('shareWhatsappBtn');
+    const copyReflectionBtn = document.getElementById('copyReflectionBtn');
+    const copyBtnLabel = document.getElementById('copyBtnLabel');
+    const saveJournalBtn = document.getElementById('saveJournalBtn');
+    const saveBtnLabel = document.getElementById('saveBtnLabel');
+    const openJournalBtn = document.getElementById('openJournalBtn');
+    const closeJournalBtn = document.getElementById('closeJournalBtn');
+    const journalBackdrop = document.getElementById('journalBackdrop');
+    const journalDrawer = document.getElementById('journalDrawer');
+    const journalCountBadge = document.getElementById('journalCountBadge');
+    const journalListContainer = document.getElementById('journalListContainer');
+    const toastEl = document.getElementById('toast');
+
+    // =========================================================================
+    // 2. Storage, Status, Loading & Toast Helpers
+    // =========================================================================
+    function loadSavedReflections() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function updateJournalBadge() {
+      journalCountBadge.textContent = String(savedReflections.length);
+    }
+
+    function persistSavedReflections() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedReflections));
+      } catch (e) {
+        // Ignore storage quota/privacy errors
+      }
+      updateJournalBadge();
+    }
+
+    function showStatus(msg) {
+      statusBannerText.textContent = msg;
+      statusBanner.classList.remove('hidden');
+    }
+
+    function hideStatus() {
+      statusBanner.classList.add('hidden');
+      statusBannerText.textContent = '';
+    }
+
+    function setLoading(isLoading, label = 'Get Detailed Meaning') {
+      explainBtn.disabled = isLoading;
+      explainIcon.classList.toggle('hidden', isLoading);
+      explainSpinner.classList.toggle('hidden', !isLoading);
+      explainBtnText.textContent = isLoading ? label : 'Get Detailed Meaning';
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('opacity-0', 'pointer-events-none');
+      toastEl.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.remove('opacity-100');
+        toastEl.classList.add('opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+
+    let savedReflections = loadSavedReflections();
+
+    // Runtime / Session Gemini API Key helpers (never hardcoded)
+    function getRuntimeApiKey() {
+      try {
+        const fromSession = (sessionStorage.getItem(SESSION_API_KEY_STORAGE) || '').trim();
+        if (fromSession) return fromSession;
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+      if (typeof window !== 'undefined' && typeof window.SHABADARTH_GEMINI_API_KEY === 'string') {
+        return window.SHABADARTH_GEMINI_API_KEY.trim();
+      }
+      return '';
+    }
+
+    function setRuntimeApiKey(key) {
+      const cleaned = (key || '').trim();
+      try {
+        if (cleaned) {
+          sessionStorage.setItem(SESSION_API_KEY_STORAGE, cleaned);
+        } else {
+          sessionStorage.removeItem(SESSION_API_KEY_STORAGE);
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+      syncApiKeyUI();
+    }
+
+    // =========================================================================
+    // 3. UI Event Listeners (Guide, API Key, Language, Font Size, Samples, Clear)
+    // =========================================================================
+    aboutGuideToggleBtn.addEventListener('click', () => {
+      const isExpanded = aboutGuideToggleBtn.getAttribute('aria-expanded') === 'true';
+      const nextState = !isExpanded;
+      aboutGuideToggleBtn.setAttribute('aria-expanded', String(nextState));
+      aboutGuidePanel.classList.toggle('hidden', !nextState);
+      aboutGuideChevron.textContent = nextState ? '↑' : '↓';
+    });
+
+    function syncApiKeyUI() {
+      const activeKey = getRuntimeApiKey();
+      if (activeKey) {
+        apiKeyDot.className = 'w-2 h-2 rounded-full bg-saffron';
+        apiKeyBtnLabel.textContent = 'Key Active';
+        apiKeyStatusText.textContent = 'Live Gemini API enabled for this tab';
+        if (document.activeElement !== geminiApiKeyInput) {
+          geminiApiKeyInput.value = activeKey;
+        }
+      } else {
+        apiKeyDot.className = 'w-2 h-2 rounded-full bg-navy/30';
+        apiKeyBtnLabel.textContent = 'API Key';
+        apiKeyStatusText.textContent = 'Using Demo Preview';
+      }
+    }
+
+    apiKeyToggleBtn.addEventListener('click', () => {
+      apiKeyPanel.classList.toggle('hidden');
+      if (!apiKeyPanel.classList.contains('hidden')) {
+        geminiApiKeyInput.focus();
+      }
+    });
+
+    saveApiKeyBtn.addEventListener('click', () => {
+      const val = geminiApiKeyInput.value.trim();
+      if (!val) {
+        setRuntimeApiKey('');
+        showToast('API key cleared — using Demo Preview');
+        return;
+      }
+      setRuntimeApiKey(val);
+      hideStatus();
+      apiKeyPanel.classList.add('hidden');
+      showToast('Gemini API key saved for this session');
+    });
+
+    clearApiKeyBtn.addEventListener('click', () => {
+      geminiApiKeyInput.value = '';
+      setRuntimeApiKey('');
+      showToast('Session API key cleared');
+    });
+
+    syncApiKeyUI();
+
+    function setLanguageUI(lang) {
+      selectedLanguage = lang;
+      selectedLangHint.textContent = `Selected: ${lang}`;
+      langButtons.forEach(btn => {
+        const active = btn.getAttribute('data-lang') === lang;
+        btn.className = active
+          ? 'lang-btn py-2.5 px-3 rounded-xl border text-sm font-semibold transition-all cursor-pointer border-saffron bg-saffron text-cream shadow-sm'
+          : 'lang-btn py-2.5 px-3 rounded-xl border text-sm font-semibold transition-all cursor-pointer border-navy/15 bg-navy/[0.03] text-navy/75 hover:border-saffron hover:text-navy';
+      });
+    }
+
+    langButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setLanguageUI(btn.getAttribute('data-lang'));
+      });
+    });
+
+    // One-click language switcher inside the results header
+    document.querySelectorAll('.res-lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextLang = btn.getAttribute('data-res-lang');
+        if (!nextLang || !currentReflection) return;
+        setLanguageUI(nextLang);
+        analyzeShabad(`${currentReflection.title} (${currentReflection.source || ''})`, true);
+      });
+    });
+
+    // Font Size Controls (A- / A+)
+    let currentFontScale = 100;
+    fontDecBtn.addEventListener('click', () => {
+      currentFontScale = Math.max(85, currentFontScale - 10);
+      document.documentElement.style.fontSize = `${currentFontScale}%`;
+    });
+    fontIncBtn.addEventListener('click', () => {
+      currentFontScale = Math.min(130, currentFontScale + 10);
+      document.documentElement.style.fontSize = `${currentFontScale}%`;
+    });
+
+    // Clear input button
+    clearTextBtn.addEventListener('click', () => {
+      shabadInput.value = '';
+      hideStatus();
+      shabadInput.focus();
+    });
+
+    // Quick-load Sample Shabad buttons
+    document.querySelectorAll('.sample-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-sample');
+        if (SAMPLE_SHABADS[key]) {
+          shabadInput.value = SAMPLE_SHABADS[key];
+          hideStatus();
+          analyzeShabad(SAMPLE_SHABADS[key], true);
+        }
+      });
+    });
+
+    // Shabad of the Day button
+    dailyShabadBtn.addEventListener('click', () => {
+      const keys = Object.keys(SAMPLE_SHABADS);
+      const dayIdx = new Date().getDate() % keys.length;
+      const shabadText = SAMPLE_SHABADS[keys[dayIdx]];
+      shabadInput.value = shabadText;
+      hideStatus();
+      analyzeShabad(shabadText, true);
+    });
+
+    // =========================================================================
+    // 4. Demo Fallback Library (for offline / no-API-key testing) & Gemini API
+    // =========================================================================
+    const DEMO_REFLECTIONS = {
+      parhar: {
+        title: 'Gaaviye Suniye Man Rakhiye Bhaao · Dukh Parhar Sukh Ghar Lai Jaye',
+        source: 'Japji Sahib (Pauri 5) · Sri Guru Nanak Dev Ji · Ang 2',
+        theme: 'True Devotion, Inner Peace & Grace',
+        overviewNote: 'In Pauri 5 of Japji Sahib, Guru Nanak Dev Ji explains how singing and listening to Vaheguru’s praises with genuine love removes inner suffering and brings lasting peace into the home of our mind.',
+        coreMessage: 'Is Pauri mein Guru Nanak Dev Ji humein samjhate hain ki asli khushi aur shaanti bahar ki daulat ya rituals se nahi, balki dil se prem (bhaao) rakhkar Naam ko gaane aur sunne se milti hai. Jab insaan sachhe man se Vaheguru ki yaad mein judta hai, toh uske dukh door ho jate hain aur uske dil ke andar (ghar mein) sukoon aa kar bas jata hai. Guru hi humein gyan, dhyan aur jivan ki sahi disha dete hain.',
+        verses: [
+          {
+            originalLine: 'ਗਾਵੀਐ ਸੁਣੀਐ ਮਨਿ ਰਖੀਐ ਭਾਉ ॥',
+            transliteration: 'Gaaveeai suneeai man rakheeai bhaao.',
+            isRahao: false,
+            literalArth: 'Us (Prabhu) ko gaao, suno aur apne man mein uske liye saccha prem rakho.',
+            detailedMeaning: 'Sirf hothon se padhna ya kaanon se sunna kaafi nahi — jab dil mein shradha aur prem (bhaao) hota hai, tabhi Gurbani andar asar karti hai.'
+          },
+          {
+            originalLine: 'ਦੁਖੁ ਪਰਹਰਿ ਸੁਖੁ ਘਰਿ ਲੈ ਜਾਇ ॥',
+            transliteration: 'Dukh parhar sukh ghar lai jaae.',
+            isRahao: true,
+            literalArth: 'Dukh door karke, sukh ko apne ghar (man/hriday) mein lekar aao.',
+            detailedMeaning: 'Jaise hi man prem aur simran se bharta hai, chinta, darr aur krodh ke dukh nikal jate hain aur gehra sukoon aapke andar bas jata hai.'
+          },
+          {
+            originalLine: 'ਗੁਰਮੁਖਿ ਨਾਦੰ ਗੁਰਮੁਖਿ ਵੇਦੰ ਗੁਰਮੁਖਿ ਰਹਿਆ ਸਮਾਈ ॥',
+            transliteration: 'Gurmukh naadan gurmukh vedan gurmukh rahiaa samaaee.',
+            isRahao: false,
+            literalArth: 'Guru ki shabad-dhun (naad), Guru ka gyan (ved) aur sab jagah uski maujoodgi Guru ke zariye hi samajh aati hai.',
+            detailedMeaning: 'Sachha shanti aur gyan humein apne Guru ki shiksha aur margdarshan se milta hai.'
+          }
+        ],
+        realLifeReflections: [
+          { area: 'Peace at Home', reflection: 'Apne ghar mein sirf aawaz nahi, balki pyar aur sukoon laayein — din mein kam se kam ek baar milkar Shabad sunein ya shanti se baithkar simran karein.' },
+          { area: 'Work & Stress', reflection: 'Jab kaam ka pressure ya tension badhe, complaint karne ke bajaye 2 minute ruk kar shukrana aur prem ke saath apne kaam ko karein.' },
+          { area: 'Relationships', reflection: 'Rishton mein "bhaao" (genuine care & respect) sabse bada sukh hai; bina ego ke sunna aur bolna dukh ko khatam karta hai.' }
+        ],
+        actionPrompt: 'Aaj kisi ek Shabad ko sirf suno nahi, balki dil mein prem rakhkar suno aur ek chinta ko chhodkar sukoon ko mehsoos karo.'
+      },
+      aad: {
+        title: 'Mool Mantar · Aad Sach Jugaad Sach',
+        source: 'Japji Sahib · Sri Guru Nanak Dev Ji · Ang 1',
+        theme: 'Eternal Truth & Steadfastness',
+        overviewNote: 'The timeless opening Salok of Japji Sahib, reminding us that Akal Purakh is the only unchanging reality across all time.',
+        coreMessage: 'Is Salok mein Guru Nanak Dev Ji humein samjhate hain ki duniya ki har cheez badalti hai — halat, log, dukh aur sukh. Sirf ek Sach (Vaheguru) hai jo shuruat se tha, har yug mein tha, aaj bhi hai, aur hamesha rahega. Jab insaan is atoot Sach ke saath judta hai, toh uske andar ka darr aur bechaini shaant ho jati hai.',
+        verses: [
+          {
+            originalLine: 'ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥',
+            transliteration: 'Aad sach jugaad sach.',
+            isRahao: true,
+            literalArth: 'Shuruat se hi Sach tha, aur yugon ki shuruat se bhi Sach hi tha.',
+            detailedMeaning: 'Samay aur brahmand ke banne se pehle bhi sirf wahi ek Paramatma maujood tha. Har daur aur har yug mein uski satta atal rahi hai.'
+          },
+          {
+            originalLine: 'ਹੈ ਭੀ ਸਚੁ ਨਾਨਕ ਹੋਸੀ ਭੀ ਸਚੁ ॥੧॥',
+            transliteration: 'Hai bhee sach Naanak hosee bhee sach. ||1||',
+            isRahao: false,
+            literalArth: 'Guru Nanak kehte hain: Woh ab bhi Sach hai, aur aane wale samay mein bhi Sach hi rahega.',
+            detailedMeaning: 'Aaj ke pal mein bhi Vaheguru puri tarah maujood hai aur bhavishya mein bhi wahi rahega. Isliye kal ki chinta aur beete kal ke pachhtave se upar uthkar aaj mein jiyo.'
+          }
+        ],
+        realLifeReflections: [
+          { area: 'Inner Peace', reflection: 'Jab zindagi mein uncertainty ya anxiety aaye, yaad rakho ki mushkil waqt guzar jayega — sirf Sach aur uski rehmat sthir rehti hai.' },
+          { area: 'Work & Decisions', reflection: 'Temporary validation ya shortcuts ke peeche bhaagne ke bajaye imaandari aur lambe samay ke sach par kaam karo.' },
+          { area: 'Relationships', reflection: 'Logon aur halat ke badalne par tootne ke bajaye apne andar ki shanti aur bharose ko mazboot rakho.' }
+        ],
+        actionPrompt: 'Aaj jab bhi man restless ho, 3 gehri saans lein aur man mein kahein: "Jo sthir hai, woh mere saath hai."'
+      },
+      dukh: {
+        title: 'Dukh Bhanjan Tera Naam Ji',
+        source: 'Raag Bilaval · Sri Guru Arjan Dev Ji · Ang 814',
+        theme: 'Healing & Emotional Strength',
+        overviewNote: 'A deeply soothing Shabad centered on how constant remembrance (Simran) dissolves inner suffering.',
+        coreMessage: 'Yeh Shabad humein batata hai ki duniya mein koi bhi dukh, darr ya man ka bhoj aisa nahi jo Vaheguru ke Naam ke sahare halka na ho sake. Poore Guru ke gyan se jab hum har waqt uski yaad mein rehte hain, toh man ko asli dawa aur shanti milti hai.',
+        verses: [
+          {
+            originalLine: 'ਦੁਖ ਭੰਜਨੁ ਤੇਰਾ ਨਾਮੁ ਜੀ ਦੁਖ ਭੰਜਨੁ ਤੇਰਾ ਨਾਮੁ ॥',
+            transliteration: 'Dukh bhanjan teraa naam jee dukh bhanjan teraa naam.',
+            isRahao: true,
+            literalArth: 'He Prabh! Tera Naam saare dukhon ko khatam karne wala hai.',
+            detailedMeaning: 'Dukh sirf sharirik nahi hota — chinta, akelapan aur darr sab dukh hain. Vaheguru ka Naam in saari takleefon ki asli dawa hai.'
+          },
+          {
+            originalLine: 'ਆਠ ਪਹਰ ਆਰਾਧੀਐ ਪੂਰਨ ਸਤਿਗੁਰ ਗਿਆਨੁ ॥੧॥',
+            transliteration: 'Aath pehar aaraadheeai pooran satigur giaan. ||1||',
+            isRahao: false,
+            literalArth: 'Chauvis ghante (aath pehar) uska simran karo — yahi poore Satguru ka gyan hai.',
+            detailedMeaning: 'Sirf mushkil ke waqt nahi, balki har roz ke chhote kaamon mein bhi shukrana aur simran ki aadat banana hi sacchi bhakti hai.'
+          }
+        ],
+        realLifeReflections: [
+          { area: 'Stress Relief', reflection: 'Tension ke samay phone scroll karne ke bajaye 2 minute shaant baithkar "Waheguru" ka simran karein.' },
+          { area: 'Daily Routine', reflection: 'Subah uthte hi aur sone se pehle ek minute shukrana bolkar apne din ko positive anchor dein.' },
+          { area: 'Support Others', reflection: 'Kisi dukhi insaan ke saath pyar se sunna aur unhe himmat dena bhi Naam ki sewa ka hi roop hai.' }
+        ],
+        actionPrompt: 'Aaj koi ek pareshani man se Vaheguru ke hawale kar dein aur khud ko thoda halka mehsoos hone dein.'
+      },
+      lakh: {
+        title: 'Lakh Khushian Patshahian',
+        source: 'Raag Suhi · Sri Guru Arjan Dev Ji · Ang 757',
+        theme: 'Gratitude & True Happiness',
+        overviewNote: 'Guru Arjan Dev Ji contrasts worldly luxuries with the cool peace brought by a single moment of Guru’s grace.',
+        coreMessage: 'Duniya ke laakhon sukh aur badshahiyan bhi agar mil jayein, toh bhi man ki pyas nahi bujhti. Par agar Satguru ki ek meharbhari nazar (nadar) pad jaye aur ek pal ke liye bhi Naam ki meethas mil jaye, toh man aur tan dono sheetal aur shaant ho jate hain.',
+        verses: [
+          {
+            originalLine: 'ਲਖ ਖੁਸੀਆ ਪਾਤਿਸਾਹੀਆ ਜੇ ਸਤਿਗੁਰੁ ਨਦਰਿ ਕਰੇਇ ॥',
+            transliteration: 'Lakh khuseeaa paatisaaheeaa je satigur nadar karei.',
+            isRahao: true,
+            literalArth: 'Laakhon khushiyan aur badshahiyan mil jati hain, agar Satguru apni mehar ki nazar kar dein.',
+            detailedMeaning: 'Asli daulat bank balance ya status nahi hai — asli badshahi woh man ka sukoon hai jo Guru ki rehmat se milta hai.'
+          },
+          {
+            originalLine: 'ਨਿਮਖ ਏਕ ਹਰਿ ਨਾਮੁ ਦੇਇ ਮੇਰਾ ਮਨੁ ਤਨੁ ਸੀਤਲੁ ਹੋਇ ॥',
+            transliteration: 'Nimakh ek har naam dei meraa man tan seetal hoe.',
+            isRahao: false,
+            literalArth: 'Pal bhar ke liye bhi agar Har ka Naam mil jaye, toh mera man aur tan sheetal (shaant) ho jata hai.',
+            detailedMeaning: 'Krodh, jalan aur daud-bhaag se jalte hue man ko bas ek pal ka saccha simran bhi thandak aur santosh de deta hai.'
+          }
+        ],
+        realLifeReflections: [
+          { area: 'Contentment', reflection: 'Aaj jo aapke paas pehle se hai — sehat, parivar, khana — uske liye dil se shukrana ada karein.' },
+          { area: 'Managing Anger', reflection: 'Jab gussa ya irritation badhe, khud ko yaad dilayein ki asli jeet man ko sheetal rakhne mein hai.' },
+          { area: 'Success Mindset', reflection: 'Badi goals achieve karne ke beech apni daily inner peace ko sacrifice na karein.' }
+        ],
+        actionPrompt: 'Aaj raat sone se pehle 3 aisi cheezein likhein ya yaad karein jinke liye aap dil se thankful hain.'
+      },
+      vaid: {
+        title: 'Mera Vaid Guru Govinda',
+        source: 'Raag Sorath · Sri Guru Arjan Dev Ji · Ang 618',
+        theme: 'Divine Healer & Hope',
+        overviewNote: 'A comforting reminder that Guru and Vaheguru are the ultimate healer of both mind and soul.',
+        coreMessage: 'Is Shabad mein Guru Arjan Dev Ji bhagwan ko apna Vaid (doctor) maante hain. Jaise ek saccha doctor sahi dawa dekar bimari jad se nikal deta hai, waise hi Guru Govind apne Naam ki dawa dekar humein darr, buraai aur moh ke bandhanon se azaad kar dete hain.',
+        verses: [
+          {
+            originalLine: 'ਮੇਰਾ ਵੈਦੁ ਗੁਰੂ ਗੋਵਿੰਦਾ ॥',
+            transliteration: 'Meraa vaid guroo govindaa.',
+            isRahao: true,
+            literalArth: 'Mera saccha doctor (vaid) Guru aur Govind hai.',
+            detailedMeaning: 'Humein apni har chinta aur kamzori lekar kahin aur bhatakne ki zaroorat nahi — sabse bada sahara aur ilaaj Guru ke paas hai.'
+          },
+          {
+            originalLine: 'ਹਰਿ ਹਰਿ ਨਾਮੁ ਅਉਖਧੁ ਮੁਖਿ ਦੇਵੈ ਕਾਟੈ ਜਮ ਕੀ ਫੰਧਾ ॥੧॥',
+            transliteration: 'Har har naam aukhadh mukh devai kaatai jam kee fandhaa. ||1||',
+            isRahao: false,
+            literalArth: 'Woh Har-Naam ki dawa mere mukh mein dete hain aur maut/darr ke saare bandhan kaat dete hain.',
+            detailedMeaning: 'Jab dil se simran hota hai, toh buri aadatein, negativity aur maut ka darr dheere-dheere khatam hone lagta hai.'
+          }
+        ],
+        realLifeReflections: [
+          { area: 'Hope in Hard Times', reflection: 'Jab rasta band dikhe, apni medical/practical koshish jaari rakhte hue andar se bharosa rakhein ki aap akele nahi hain.' },
+          { area: 'Healing Habits', reflection: 'Apne man ko roz achhe vicharon, Gurbani aur positive sangat ki "dawa" dein.' },
+          { area: 'Letting Go of Fear', reflection: 'Jo cheezein aapke control mein nahi hain, unhe Vaid Guru Govind par chhod dein.' }
+        ],
+        actionPrompt: 'Aaj ek baar poore vishwas ke saath kahein: "Mera Vaid, mera sahara, mere saath hai."'
+      }
+    };
+
+    function getDemoReflection(queryText) {
+      const q = (queryText || '').toLowerCase();
+      if (q.includes('parhar') || q.includes('ਪਰਹਰਿ') || q.includes('gaaviye') || q.includes('ਗਾਵੀਐ') || q.includes('sukh ghar') || q.includes('pax3uqm3zje')) {
+        return DEMO_REFLECTIONS.parhar;
+      }
+      if (q.includes('aad sach') || q.includes('ਆਦਿ ਸਚੁ') || q.includes('jugaad')) return DEMO_REFLECTIONS.aad;
+      if (q.includes('dukh bhanjan') || q.includes('ਦੁਖ ਭੰਜਨੁ')) return DEMO_REFLECTIONS.dukh;
+      if (q.includes('lakh khushian') || q.includes('ਲਖ ਖੁਸੀਆ')) return DEMO_REFLECTIONS.lakh;
+      if (q.includes('vaid') || q.includes('ਵੈਦੁ')) return DEMO_REFLECTIONS.vaid;
+      return null;
+    }
+
+    async function fetchWithBackoff(url, options, maxRetries = 3) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(url, options);
+          if (response.status === 429 && attempt < maxRetries) {
+            await new Promise(res => setTimeout(res, delay));
+            delay *= 2;
+            continue;
+          }
+          if (!response.ok) {
+            let errDetail = `API returned status ${response.status}`;
+            try {
+              const errJson = await response.json();
+              if (errJson?.error?.message) {
+                errDetail = `${errJson.error.message} (HTTP ${response.status})`;
+              }
+            } catch (_) {
+              // Keep status message if body is not JSON
+            }
+            const err = new Error(errDetail);
+            err.status = response.status;
+            throw err;
+          }
+          return await response.json();
+        } catch (err) {
+          if (attempt === maxRetries || (err.status && err.status >= 400 && err.status < 500 && err.status !== 429)) {
+            throw err;
+          }
+          await new Promise(res => setTimeout(res, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    async function analyzeShabad(forcedInput = null, forceDetailed = false) {
+      hideStatus();
+      stopSpeech();
+
+      const queryText = (forcedInput !== null ? forcedInput : shabadInput.value).trim();
+      if (!queryText) {
+        showStatus('Please paste a Shabad, Gurmukhi/transliterated line, or a keyword to search.');
+        shabadInput.focus();
+        return;
+      }
+
+      if (!forceDetailed) {
+        disambiguationSection.classList.add('hidden');
+      }
+      setLoading(true, forceDetailed ? `Preparing detailed meaning in ${selectedLanguage}...` : 'Searching & reflecting...');
+
+      const apiKey = getRuntimeApiKey();
+
+      // 1. Try server-side proxy (/api/reflect) when hosted (e.g., Vercel)
+      const isHttpHost = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      if (isHttpHost && !apiKey) {
+        try {
+          const proxyResp = await fetch('/api/reflect', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ queryText, selectedLanguage })
+          });
+          if (proxyResp.ok) {
+            const parsed = await proxyResp.json();
+            if (parsed.needsDisambiguation && Array.isArray(parsed.disambiguation) && parsed.disambiguation.length > 0 && !forceDetailed) {
+              resultsSection.classList.add('hidden');
+              renderDisambiguation(parsed.disambiguation);
+              disambiguationSection.classList.remove('hidden');
+              disambiguationSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else if (parsed.reflection) {
+              disambiguationSection.classList.add('hidden');
+              currentReflection = {
+                id: Date.now().toString(),
+                isDemo: false,
+                savedAt: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+                language: selectedLanguage,
+                ...parsed.reflection
+              };
+              renderReflection(currentReflection);
+              resultsSection.classList.remove('hidden');
+              resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              saveBtnLabel.textContent = 'Save to Reflections';
+            }
+            setLoading(false);
+            return;
+          }
+        } catch (proxyErr) {
+          // Local preview or no /api/reflect route yet — continue to API key / Demo fallback
+        }
+      }
+
+      if (!apiKey) {
+        // Graceful Demo Mode for instant testing when no Gemini API key is configured
+        const demo = getDemoReflection(queryText);
+        if (!demo) {
+          setLoading(false);
+          resultsSection.classList.add('hidden');
+          disambiguationSection.classList.add('hidden');
+          showStatus('This Shabad is not in the offline Demo Preview yet. Click "API Key" above to enter your Gemini API key for this session, or try one of the quick-load buttons.');
+          return;
+        }
+        disambiguationSection.classList.add('hidden');
+        currentReflection = {
+          id: `demo_${demo.title}`,
+          isDemo: true,
+          savedAt: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+          language: selectedLanguage,
+          ...demo
+        };
+        renderReflection(currentReflection);
+        resultsSection.classList.remove('hidden');
+        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        saveBtnLabel.textContent = 'Save to Reflections';
+        setLoading(false);
+        showToast('Demo Preview (Hinglish) loaded — add Gemini API key for live AI');
+        return;
+      }
+
+      const languageGuidance = {
+        English: 'Write all explanations, summaries, real-life takeaways, and reflection prompts in clear, warm, reverent English.',
+        Hindi: 'Write all explanations, summaries, real-life takeaways, and reflection prompts in clear, warm, reverent Hindi (Devanagari script).',
+        Punjabi: 'Write all explanations, summaries, real-life takeaways, and reflection prompts in clear, warm, reverent Punjabi (Gurmukhi script).',
+        Hinglish: 'Write all explanations, summaries, real-life takeaways, and reflection prompts in natural, warm, respectful Hinglish (Hindi written in English script).'
+      }[selectedLanguage] || 'Write in clear, warm Hinglish.';
+
+      const systemInstruction = `You are ShabadArth, a humble, deeply knowledgeable, and reverent Gurbani guide.
+${languageGuidance}
+
+IMPORTANT DISAMBIGUATION RULE:
+When providing the detailed "reflection", you MUST provide the **COMPLETE, UNABRIDGED, FULL-SHABAD MEANING** — never summarized, abbreviated, or cut short:
+1. "source": Include full Raag, Guru Sahib, and Ang reference whenever known (e.g., "Raag Asa · Guru Arjan Dev Ji · Ang 384").
+2. "coreMessage": Provide the **Entire Shabad Meaning (Saransh)** — a comprehensive, flowing, multi-paragraph explanation capturing the complete spiritual essence of the entire Shabad from beginning to end.
+3. "verses": Include **every single pankti (line) / pad (stanza) of the entire Shabad without skipping or abbreviating a single stanza**. For each item, provide:
+   - "originalLine": The original Gurbani line (Gurmukhi and/or transliteration)
+   - "transliteration": Clean Romanized pronunciation so Sangat who cannot read Gurmukhi can follow along
+   - "isRahao": Boolean — set to true ONLY for the Rahao (pause / central theme) line
+   - "literalArth": Word-by-word / literal meaning (Arth) in the selected language
+   - "detailedMeaning": Deep, complete spiritual explanation (Bhav Arth) in the selected language
+
+Strictly return valid JSON matching the schema.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: `User input: "${queryText}"\nPreferred language: ${selectedLanguage}` }] }],
+        systemInstruction: {
+          parts: [{ text: systemInstruction }]
+        },
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              needsDisambiguation: { type: 'BOOLEAN' },
+              disambiguation: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    title: { type: 'STRING' },
+                    source: { type: 'STRING' },
+                    summary: { type: 'STRING' }
+                  },
+                  required: ['title', 'source', 'summary']
+                }
+              },
+              reflection: {
+                type: 'OBJECT',
+                properties: {
+                  title: { type: 'STRING' },
+                  source: { type: 'STRING' },
+                  theme: { type: 'STRING' },
+                  overviewNote: { type: 'STRING' },
+                  verses: {
+                    type: 'ARRAY',
+                    items: {
+                      type: 'OBJECT',
+                      properties: {
+                        originalLine: { type: 'STRING' },
+                        transliteration: { type: 'STRING' },
+                        isRahao: { type: 'BOOLEAN' },
+                        literalArth: { type: 'STRING' },
+                        detailedMeaning: { type: 'STRING' }
+                      },
+                      required: ['originalLine', 'literalArth', 'detailedMeaning']
+                    }
+                  },
+                  coreMessage: { type: 'STRING' }
+                },
+                required: ['title', 'coreMessage', 'verses']
+              }
+            },
+            required: ['needsDisambiguation']
+          }
+        }
+      };
+
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      try {
+        const result = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawJson) {
+          throw new Error('Empty response received from Gemini API.');
+        }
+
+        const parsed = JSON.parse(rawJson);
+
+        if (parsed.needsDisambiguation && Array.isArray(parsed.disambiguation) && parsed.disambiguation.length > 0 && !forceDetailed) {
+          resultsSection.classList.add('hidden');
+          renderDisambiguation(parsed.disambiguation);
+          disambiguationSection.classList.remove('hidden');
+          disambiguationSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (parsed.reflection) {
+          disambiguationSection.classList.add('hidden');
+          currentReflection = {
+            id: Date.now().toString(),
+            isDemo: false,
+            savedAt: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+            language: selectedLanguage,
+            ...parsed.reflection
+          };
+          renderReflection(currentReflection);
+          resultsSection.classList.remove('hidden');
+          resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          saveBtnLabel.textContent = 'Save to Reflections';
+        } else {
+          throw new Error('Unexpected response structure.');
+        }
+      } catch (error) {
+        console.error('Error analyzing Shabad:', error);
+        const detail = error && error.message ? ` (${error.message})` : '';
+        showStatus(`Unable to generate live AI reflection right now${detail}. Please check your API key/connection and try again.`);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    explainBtn.addEventListener('click', () => analyzeShabad(null, false));
+
+    // =========================================================================
+    // 5. Render Disambiguation Screen
+    // =========================================================================
+    function renderDisambiguation(candidates) {
+      disambigLangLabel.textContent = selectedLanguage;
+      disambiguationList.innerHTML = '';
+
+      candidates.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left rounded-xl border border-navy/15 bg-cream hover:border-saffron hover:bg-saffron/[0.04] p-4 transition-all cursor-pointer group space-y-1';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-start justify-between gap-3';
+
+        const title = document.createElement('h4');
+        title.className = 'font-serif text-base font-bold text-navy group-hover:text-saffron transition-colors';
+        title.textContent = item.title;
+
+        const arrow = document.createElement('span');
+        arrow.className = 'text-xs font-semibold text-saffron shrink-0 mt-0.5';
+        arrow.textContent = 'Select →';
+
+        topRow.appendChild(title);
+        topRow.appendChild(arrow);
+
+        const source = document.createElement('p');
+        source.className = 'text-xs font-medium text-navy/60';
+        source.textContent = item.source || 'Sri Guru Granth Sahib Ji';
+
+        const summary = document.createElement('p');
+        summary.className = 'text-sm text-navy/80 leading-relaxed';
+        summary.textContent = item.summary;
+
+        btn.appendChild(topRow);
+        btn.appendChild(source);
+        btn.appendChild(summary);
+
+        btn.addEventListener('click', () => {
+          analyzeShabad(`${item.title} (${item.source || ''})`, true);
+        });
+
+        disambiguationList.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // 6. Render Detailed Reflection Results
+    // =========================================================================
+    function renderReflection(data) {
+      if (data.isDemo) {
+        demoModeBadge.textContent = 'Demo Preview (Hinglish)';
+        demoModeBadge.classList.remove('hidden');
+      } else {
+        demoModeBadge.classList.add('hidden');
+      }
+      resLanguageBadge.textContent = data.language || selectedLanguage;
+      resTitle.textContent = data.title || 'Shabad Reflection';
+      resSource.textContent = data.source || 'Sri Guru Granth Sahib Ji';
+
+      document.querySelectorAll('.res-lang-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-res-lang') === (data.language || selectedLanguage);
+        btn.className = isCurrent
+          ? 'res-lang-btn px-2.5 py-1 rounded-lg border border-saffron bg-saffron text-xs font-semibold text-cream transition-colors cursor-pointer'
+          : 'res-lang-btn px-2.5 py-1 rounded-lg border border-cream/25 text-xs font-semibold text-cream/85 hover:border-saffron hover:text-saffron transition-colors cursor-pointer';
+      });
+
+      // Line-by-Line / Pad-by-Pad Detailed Meaning (Original, Transliteration, Rahao highlight, Arth, Bhav Arth)
+      resVersesContainer.innerHTML = '';
+      (data.verses || []).forEach((v, idx) => {
+        const isRahao = Boolean(v.isRahao);
+        const row = document.createElement('div');
+        row.className = isRahao
+          ? 'rounded-xl border-2 border-saffron/70 bg-saffron/[0.08] p-4 space-y-2.5 shadow-sm'
+          : 'rounded-xl border border-navy/10 bg-navy/[0.02] p-4 space-y-2.5';
+
+        const labelRow = document.createElement('div');
+        labelRow.className = 'flex flex-wrap items-center gap-2';
+
+        const label = document.createElement('span');
+        label.className = 'inline-block text-[11px] font-semibold uppercase tracking-wider text-saffron';
+        label.textContent = `Pankti / Pad ${idx + 1}`;
+        labelRow.appendChild(label);
+
+        if (isRahao) {
+          const rahaoBadge = document.createElement('span');
+          rahaoBadge.className = 'inline-block px-2 py-0.5 rounded-full bg-saffron text-cream text-[10px] font-bold uppercase tracking-wider';
+          rahaoBadge.textContent = 'Rahao · Central Verse';
+          labelRow.appendChild(rahaoBadge);
+        }
+
+        const orig = document.createElement('p');
+        orig.className = 'font-serif text-sm sm:text-base font-semibold text-navy leading-snug';
+        orig.textContent = v.originalLine;
+
+        row.appendChild(labelRow);
+        row.appendChild(orig);
+
+        if (v.transliteration) {
+          const translit = document.createElement('p');
+          translit.className = 'text-xs sm:text-sm italic text-navy/65 leading-snug';
+          translit.textContent = v.transliteration;
+          row.appendChild(translit);
+        }
+
+        if (v.literalArth) {
+          const arthBox = document.createElement('div');
+          arthBox.className = 'rounded-lg bg-cream border border-navy/10 px-3 py-2 text-xs sm:text-sm text-navy/80 leading-relaxed';
+          const arthLabel = document.createElement('span');
+          arthLabel.className = 'font-semibold text-navy uppercase tracking-wide text-[11px] mr-1.5';
+          arthLabel.textContent = 'Arth (Word/Literal):';
+          const arthText = document.createElement('span');
+          arthText.textContent = v.literalArth;
+          arthBox.appendChild(arthLabel);
+          arthBox.appendChild(arthText);
+          row.appendChild(arthBox);
+        }
+
+        const bhavBox = document.createElement('p');
+        bhavBox.className = 'text-sm text-navy/90 leading-relaxed';
+        const bhavLabel = document.createElement('span');
+        bhavLabel.className = 'font-semibold text-saffron uppercase tracking-wide text-[11px] mr-1.5';
+        bhavLabel.textContent = 'Bhav Arth (Deep Meaning):';
+        const bhavText = document.createElement('span');
+        bhavText.textContent = v.detailedMeaning || v.hinglishMeaning || '';
+        bhavBox.appendChild(bhavLabel);
+        bhavBox.appendChild(bhavText);
+
+        row.appendChild(bhavBox);
+        resVersesContainer.appendChild(row);
+      });
+
+      // Entire Shabad Meaning (Saransh)
+      resCoreMessage.textContent = data.coreMessage || data.overviewNote || 'Full Saransh is being prepared — please try searching again.';
+    }
+
+    // =========================================================================
+    // 7. Listen (Speech), Format Text for Share on WhatsApp & Copy
+    // =========================================================================
+    let isSpeaking = false;
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      listenBtnLabel.textContent = 'Listen';
+    }
+
+    listenBtn.addEventListener('click', () => {
+      if (!currentReflection) return;
+      if (!('speechSynthesis' in window)) {
+        showToast('Audio playback is not supported in this browser');
+        return;
+      }
+      if (isSpeaking) {
+        stopSpeech();
+        return;
+      }
+      const spokenText = `${currentReflection.title}. ${currentReflection.coreMessage || ''}`;
+      const utterance = new SpeechSynthesisUtterance(spokenText);
+      const langMap = { English: 'en-IN', Hindi: 'hi-IN', Punjabi: 'pa-IN', Hinglish: 'hi-IN' };
+      utterance.lang = langMap[currentReflection.language || selectedLanguage] || 'en-IN';
+      utterance.rate = 0.95;
+      utterance.onend = () => stopSpeech();
+      utterance.onerror = () => stopSpeech();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      isSpeaking = true;
+      listenBtnLabel.textContent = 'Stop';
+    });
+
+    function formatReflectionText(d) {
+      const versesText = (d.verses || [])
+        .map((v, idx) => {
+          const rahaoMarker = v.isRahao ? ' (Rahao)' : '';
+          const translitLine = v.transliteration ? `\n  _${v.transliteration}_` : '';
+          const arthLine = v.literalArth ? `\n  _Arth:_ ${v.literalArth}` : '';
+          return `${idx + 1}. *${v.originalLine}*${rahaoMarker}${translitLine}${arthLine}\n  _Bhav Arth:_ ${v.detailedMeaning || v.hinglishMeaning || ''}`;
+        })
+        .join('\n\n');
+      const lifeText = (d.realLifeReflections || [])
+        .map((r, i) => `${i + 1}. *${r.area}*: ${r.reflection}`)
+        .join('\n');
+
+      return `✨ *ShabadArth Reflection* (${d.language || selectedLanguage})
+*${d.title}*
+${d.source ? `Source: ${d.source}` : ''}
+
+*Entire Shabad Meaning (Saransh):*
+${d.coreMessage || d.overviewNote || ''}
+
+*Complete Verse-by-Verse Meaning:*
+${versesText}`;
+    }
+
+    // Share on WhatsApp
+    shareWhatsappBtn.addEventListener('click', () => {
+      if (!currentReflection) return;
+      const text = formatReflectionText(currentReflection);
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    // Copy to Clipboard (using execCommand for iFrame compatibility)
+    copyReflectionBtn.addEventListener('click', () => {
+      if (!currentReflection) return;
+      const formatted = formatReflectionText(currentReflection).replace(/\*/g, '');
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = formatted;
+      tempTextarea.setAttribute('readonly', '');
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.left = '-9999px';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+
+      try {
+        document.execCommand('copy');
+        copyBtnLabel.textContent = 'Copied!';
+        showToast('Reflection copied to clipboard');
+        setTimeout(() => { copyBtnLabel.textContent = 'Copy'; }, 2000);
+      } catch (e) {
+        showToast('Could not copy text');
+      } finally {
+        document.body.removeChild(tempTextarea);
+      }
+    });
+
+    // =========================================================================
+    // 8. Save to Reflections & Slide-Over Drawer
+    // =========================================================================
+    saveJournalBtn.addEventListener('click', () => {
+      if (!currentReflection) return;
+      const alreadyExists = savedReflections.some(
+        item => item.id === currentReflection.id ||
+          (item.title === currentReflection.title && item.language === currentReflection.language)
+      );
+      if (alreadyExists) {
+        showToast('Already saved in your journal');
+        return;
+      }
+      savedReflections.unshift(currentReflection);
+      persistSavedReflections();
+      renderJournalList();
+      saveBtnLabel.textContent = 'Saved ✓';
+      showToast('Saved to your ShabadArth journal');
+    });
+
+    function openJournalDrawer() {
+      renderJournalList();
+      journalBackdrop.classList.remove('hidden');
+      journalDrawer.classList.remove('translate-x-full');
+    }
+
+    function closeJournalDrawer() {
+      journalDrawer.classList.add('translate-x-full');
+      journalBackdrop.classList.add('hidden');
+    }
+
+    openJournalBtn.addEventListener('click', openJournalDrawer);
+    closeJournalBtn.addEventListener('click', closeJournalDrawer);
+    journalBackdrop.addEventListener('click', closeJournalDrawer);
+
+    function renderJournalList() {
+      journalListContainer.innerHTML = '';
+      if (savedReflections.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'text-center py-12 space-y-2 text-navy/55';
+        empty.innerHTML = `
+          <p class="font-serif text-base text-navy/70">Your journal is quiet right now.</p>
+          <p class="text-xs">Reflect on a Shabad and tap "Save to Reflections" to revisit it anytime.</p>
+        `;
+        journalListContainer.appendChild(empty);
+        return;
+      }
+
+      savedReflections.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-navy/15 bg-navy/[0.02] p-4 space-y-2 hover:border-saffron transition-colors';
+
+        const headerRow = document.createElement('div');
+        headerRow.className = 'flex items-start justify-between gap-2';
+
+        const titleBtn = document.createElement('button');
+        titleBtn.type = 'button';
+        titleBtn.className = 'text-left font-serif font-semibold text-navy hover:text-saffron transition-colors cursor-pointer';
+        titleBtn.textContent = item.title;
+        titleBtn.addEventListener('click', () => {
+          stopSpeech();
+          currentReflection = item;
+          renderReflection(item);
+          disambiguationSection.classList.add('hidden');
+          resultsSection.classList.remove('hidden');
+          saveBtnLabel.textContent = 'Saved ✓';
+          closeJournalDrawer();
+          resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'text-xs text-navy/45 hover:text-saffron transition-colors cursor-pointer shrink-0';
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.addEventListener('click', () => {
+          savedReflections = savedReflections.filter(r => r.id !== item.id);
+          persistSavedReflections();
+          renderJournalList();
+          showToast('Removed from journal');
+        });
+
+        headerRow.appendChild(titleBtn);
+        headerRow.appendChild(deleteBtn);
+
+        const meta = document.createElement('p');
+        meta.className = 'text-xs text-saffron font-medium';
+        meta.textContent = `${item.language || 'Hinglish'} · ${item.theme || 'Reflection'} · ${item.savedAt || ''}`;
+
+        const snippet = document.createElement('p');
+        snippet.className = 'text-xs text-navy/70 line-clamp-2 leading-relaxed';
+        snippet.textContent = item.coreMessage || '';
+
+        card.appendChild(headerRow);
+        card.appendChild(meta);
+        card.appendChild(snippet);
+        journalListContainer.appendChild(card);
+      });
+    }
+
+    // Initialize badge on load
+    updateJournalBadge();
+    syncApiKeyUI();
+
+    // =========================================================================
+    // 9. Built-In Zero-Install QA Self-Test Agent
+    // =========================================================================
+    const runQaBtn = document.getElementById('runQaBtn');
+    const qaModal = document.getElementById('qaModal');
+    const closeQaBtn = document.getElementById('closeQaBtn');
+    const qaSummary = document.getElementById('qaSummary');
+    const qaResultsList = document.getElementById('qaResultsList');
+
+    async function runBuiltInQaAgent() {
+      qaModal.classList.remove('hidden');
+      qaResultsList.innerHTML = '';
+      qaSummary.textContent = 'Running automated checks...';
+
+      const results = [];
+      const check = (name, passed, detail = '') => {
+        results.push({ name, passed, detail });
+        const row = document.createElement('div');
+        row.className = passed
+          ? 'rounded-xl border border-navy/15 bg-navy/[0.02] px-3.5 py-2.5 flex items-start gap-2.5'
+          : 'rounded-xl border border-saffron bg-saffron/10 px-3.5 py-2.5 flex items-start gap-2.5';
+
+        const badge = document.createElement('span');
+        badge.className = passed
+          ? 'inline-block px-2 py-0.5 rounded-full bg-navy text-cream text-[10px] font-bold uppercase shrink-0 mt-0.5'
+          : 'inline-block px-2 py-0.5 rounded-full bg-saffron text-cream text-[10px] font-bold uppercase shrink-0 mt-0.5';
+        badge.textContent = passed ? 'PASS' : 'FAIL';
+
+        const textWrap = document.createElement('div');
+        const title = document.createElement('p');
+        title.className = 'font-medium text-navy text-xs sm:text-sm leading-snug';
+        title.textContent = name;
+        textWrap.appendChild(title);
+
+        if (detail) {
+          const note = document.createElement('p');
+          note.className = 'text-xs text-navy/60 mt-0.5';
+          note.textContent = detail;
+          textWrap.appendChild(note);
+        }
+
+        row.appendChild(badge);
+        row.appendChild(textWrap);
+        qaResultsList.appendChild(row);
+      };
+
+      // Snapshot current state so the test restores cleanly
+      const prevInput = shabadInput.value;
+      const prevLang = selectedLanguage;
+      const prevSaved = [...savedReflections];
+      const prevFontScale = currentFontScale;
+      const prevResultsHidden = resultsSection.classList.contains('hidden');
+      const prevDisambigHidden = disambiguationSection.classList.contains('hidden');
+      const prevReflection = currentReflection;
+
+      try {
+        // 1. Empty input validation
+        shabadInput.value = '';
+        await analyzeShabad('', false);
+        check(
+          'Empty input shows warning banner',
+          !statusBanner.classList.contains('hidden') && statusBannerText.textContent.includes('Please paste')
+        );
+
+        // 2. Unknown Shabad does NOT fall back to the wrong Shabad
+        await analyzeShabad('some unknown random shabad xyz', false);
+        check(
+          'Unknown Shabad shows honest notice instead of wrong fallback',
+          !statusBanner.classList.contains('hidden') && statusBannerText.textContent.includes('not in the offline Demo Preview')
+        );
+
+        // 3. Language selector switching
+        setLanguageUI('Punjabi');
+        const langOk = selectedLanguage === 'Punjabi' && selectedLangHint.textContent.includes('Punjabi');
+        setLanguageUI('Hinglish');
+        check('Language selector updates state & hint', langOk && selectedLanguage === 'Hinglish');
+
+        // 4. All 5 quick-load samples, Rahao highlighting & WhatsApp format
+        const sampleKeys = Object.keys(SAMPLE_SHABADS);
+        let allSamplesOk = true;
+        for (const key of sampleKeys) {
+          await analyzeShabad(SAMPLE_SHABADS[key], true);
+          const hasResults = !resultsSection.classList.contains('hidden');
+          const hasRahao = resVersesContainer.textContent.includes('Rahao');
+          const hasSaransh = resCoreMessage.textContent.trim().length > 0;
+          const formatted = formatReflectionText(currentReflection);
+          const hasWaRahao = formatted.includes('(Rahao)');
+          if (!hasResults || !hasRahao || !hasSaransh || !hasWaRahao) {
+            allSamplesOk = false;
+            check(`Sample "${key}" renders complete reflection`, false, 'Missing results, Rahao badge, Saransh, or WhatsApp Rahao marker');
+          }
+        }
+        if (allSamplesOk) {
+          check(`All ${sampleKeys.length} quick-load samples render with Rahao, Saransh & WhatsApp marker`, true);
+        }
+
+        // 5. Disambiguation confirmation screen
+        renderDisambiguation([
+          { title: 'Sample Option A', source: 'Ang 1', summary: 'Mock candidate A' },
+          { title: 'Sample Option B', source: 'Ang 2', summary: 'Mock candidate B' }
+        ]);
+        const disambigOk = disambiguationList.children.length === 2;
+        check('Disambiguation screen renders multiple options', disambigOk);
+
+        // 6. Shabad of the Day button
+        dailyShabadBtn.click();
+        check('Shabad of the Day button loads reflection', !resultsSection.classList.contains('hidden'));
+
+        // 7. Font size controls (A+ / A-)
+        const startScale = currentFontScale;
+        fontIncBtn.click();
+        const incOk = currentFontScale === Math.min(130, startScale + 10);
+        fontDecBtn.click();
+        const decOk = currentFontScale === prevFontScale;
+        check('Font size controls (A+ / A-) scale properly', incOk && decOk);
+
+        // 8. Save to Reflections & Duplicate prevention
+        savedReflections = [];
+        persistSavedReflections();
+        saveJournalBtn.click();
+        const firstSaveCount = savedReflections.length;
+        saveJournalBtn.click(); // duplicate click
+        const dupSaveCount = savedReflections.length;
+        check(
+          'Save to Reflections prevents duplicates',
+          firstSaveCount === 1 && dupSaveCount === 1,
+          `Saved count after 2 clicks: ${dupSaveCount}`
+        );
+
+        // 9. Drawer open/close
+        openJournalDrawer();
+        const drawerOpened = !journalDrawer.classList.contains('translate-x-full');
+        closeJournalDrawer();
+        const drawerClosed = journalDrawer.classList.contains('translate-x-full');
+        check('Saved Reflections drawer opens & closes cleanly', drawerOpened && drawerClosed);
+
+        // 10. Horizontal overflow check
+        const noOverflow = document.documentElement.scrollWidth <= window.innerWidth + 1;
+        check('No horizontal scroll overflow at current width', noOverflow, `${window.innerWidth}px viewport`);
+      } catch (err) {
+        check('Unexpected runtime error during self-test', false, err.message);
+      } finally {
+        // Restore user state
+        shabadInput.value = prevInput;
+        setLanguageUI(prevLang);
+        savedReflections = prevSaved;
+        persistSavedReflections();
+        currentFontScale = prevFontScale;
+        document.documentElement.style.fontSize = `${prevFontScale}%`;
+        currentReflection = prevReflection;
+        if (prevReflection) {
+          renderReflection(prevReflection);
+        }
+        if (prevResultsHidden) {
+          resultsSection.classList.add('hidden');
+        } else {
+          resultsSection.classList.remove('hidden');
+        }
+        if (prevDisambigHidden) {
+          disambiguationSection.classList.add('hidden');
+        } else {
+          disambiguationSection.classList.remove('hidden');
+        }
+        hideStatus();
+      }
+
+      const passedCount = results.filter(r => r.passed).length;
+      qaSummary.textContent = `${passedCount} / ${results.length} checks passed — no installation needed.`;
+    }
+
+    runQaBtn.addEventListener('click', runBuiltInQaAgent);
+    closeQaBtn.addEventListener('click', () => qaModal.classList.add('hidden'));
+
+    // Auto-run QA modal if URL has ?qa=1
+    if (window.location.search.includes('qa=1')) {
+      runBuiltInQaAgent();
+    }
+  </script>
+</body>
+</html>
