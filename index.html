@@ -637,6 +637,7 @@
       <div class="pt-2">
         <button
           id="runQaBtn"
+          style="display:none"
           type="button"
           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-navy/15 text-[11px] font-medium text-navy/60 hover:border-saffron hover:text-saffron transition-colors cursor-pointer"
         >
@@ -680,32 +681,12 @@
     // 1. Sample Shabads & Application State
     // =========================================================================
     const SAMPLE_SHABADS = {
-      parhar: `ਗਾਵੀਐ ਸੁਣੀਐ ਮਨਿ ਰਖੀਐ ਭਾਉ ॥
-ਦੁਖੁ ਪਰਹਰਿ ਸੁਖੁ ਘਰਿ ਲੈ ਜਾਇ ॥
-ਗੁਰਮੁਖਿ ਨਾਦੰ ਗੁਰਮੁਖਿ ਵੇਦੰ ਗੁਰਮੁਖਿ ਰਹਿਆ ਸਮਾਈ ॥
-
-(Gaaveeai Suneeai Man Rakheeai Bhaao.
-Dukh Parhar Sukh Ghar Lai Jaae.)`,
-      aad: `ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥
-ਹੈ ਭੀ ਸਚੁ ਨਾਨਕ ਹੋਸੀ ਭੀ ਸਚੁ ॥੧॥
-
-(Aad Sach Jugaad Sach. Hai Bhi Sach Nanak Hosi Bhi Sach.)`,
-      dukh: `ਦੁਖ ਭੰਜਨੁ ਤੇਰਾ ਨਾਮੁ ਜੀ ਦੁਖ ਭੰਜਨੁ ਤੇਰਾ ਨਾਮੁ ॥
-ਆਠ ਪਹਰ ਆਰਾਧੀਐ ਪੂਰਨ ਸਤਿਗੁਰ ਗਿਆਨੁ ॥੧॥
-
-(Dukh Bhanjan Tera Naam Ji, Dukh Bhanjan Tera Naam.
-Aath Pehar Aaradhiye, Puran Satgur Giyan.)`,
-      lakh: `ਲਖ ਖੁਸੀਆ ਪਾਤਿਸਾਹੀਆ ਜੇ ਸਤਿਗੁਰੁ ਨਦਰਿ ਕਰੇਇ ॥
-ਨਿਮਖ ਏਕ ਹਰਿ ਨਾਮੁ ਦੇਇ ਮੇਰਾ ਮਨੁ ਤਨੁ ਸੀਤਲੁ ਹੋਇ ॥
-
-(Lakh Khushian Patshahian Je Satgur Nadar Karei.
-Nimakh Ek Har Naam Dei Mera Man Tan Seetal Hoye.)`,
-      vaid: `ਮੇਰਾ ਵੈਦੁ ਗੁਰੂ ਗੋਵਿੰਦਾ ॥
-ਹਰਿ ਹਰਿ ਨਾਮੁ ਅਉਖਧੁ ਮੁਖਿ ਦੇਵੈ ਕਾਟੈ ਜਮ ਕੀ ਫੰਧਾ ॥੧॥
-
-(Mera Vaid Guru Govinda.
-Har Har Naam Aukhadh Mukh Deve Kaate Jam Ki Fandha.)`
-    };
+     parhar: 'Gaviai Suniai Man Rakhiai Bhao #5',
+     aad: 'Aad Sach Jugaad Sach #1',
+     dukh: 'Dukh Bhanjan Tera Naam #690',
+     lakh: 'Lakh Khushian Patshahian #129',
+     vaid: 'Mera Baid Guru Govinda #2333'
+   };
 
     const STORAGE_KEY = 'shabadsathi_saved_reflections_v2';
     const SESSION_API_KEY_STORAGE = 'shabadarth_gemini_api_key_session';
@@ -1134,6 +1115,7 @@ Har Har Naam Aukhadh Mukh Deve Kaate Jam Ki Fandha.)`
     };
 
     function getDemoReflection(queryText) {
+      return null;
       const q = (queryText || '').toLowerCase();
       if (q.includes('parhar') || q.includes('ਪਰਹਰਿ') || q.includes('gaaviye') || q.includes('ਗਾਵੀਐ') || q.includes('sukh ghar') || q.includes('pax3uqm3zje')) {
         return DEMO_REFLECTIONS.parhar;
@@ -1243,7 +1225,8 @@ Har Har Naam Aukhadh Mukh Deve Kaate Jam Ki Fandha.)`
           setLoading(false);
           resultsSection.classList.add('hidden');
           disambiguationSection.classList.add('hidden');
-          showStatus('Bahut Sangat is waqt jud rahi hai. Kripya ek minute baad dobara koshish karein.');;
+          showStatus('Bahut Sangat is waqt jud rahi hai. Kripya ek minute baad dobara koshish karein.');
+          retrun;
         }
         disambiguationSection.classList.add('hidden');
         currentReflection = {
