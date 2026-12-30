@@ -75,7 +75,11 @@ function lev(a, b) {
 
 function similarity(q, t) {
   if (!q || !t) return 0;
-  if (t.length <= q.length) return 1 - lev(q, t) / q.length;
+  if (t.length <= q.length) {
+    // Two short lines typed as one ("Aad gurey nameh jugad gurey nameh"): accept a perfect opening
+    const opening = t.length >= 6 && lev(t, q.slice(0, t.length)) === 0 ? 0.9 : 0;
+    return Math.max(1 - lev(q, t) / q.length, opening);
+  }
   let best = 0;
   for (let s = 0; s <= t.length - q.length + 1; s++) {
     for (const d of [-1, 0, 1, 2]) {
@@ -129,17 +133,19 @@ async function findByLine(input) {
     q = romKey(words.join(' '));
     key = v => romKey(v.transliteration?.english || '');
     plan = [[combos(words.slice(0, 4)), 0], [combos(words.slice(0, 3)), 0], [combos(words.slice(1, 4)), 1]];
-    min = 0.72;
+    // Fewer opening letters means more chance hits, so ask for a closer match
+    min = q.length < 6 ? [0.9, 0.9, 0.9] : [0.72, 0.8, 0.8];
   }
   if (q.length < 3) return [];
 
   let failures = 0, calls = 0;
-  for (const [letters, type] of plan) {
+  for (const [step, [letters, type]] of plan.entries()) {
+    const need = Array.isArray(min) ? min[step] : min;
     const list = letters.filter(l => l.length >= 2);
     if (!list.length) continue;
     calls += list.length;
     const found = (await Promise.all(list.map(l => search(l, type).catch(() => { failures++; return []; })))).flat();
-    const scored = bestPerShabad(found.map(v => ({ v, score: similarity(q, key(v)) })).filter(x => x.score >= min));
+    const scored = bestPerShabad(found.map(v => ({ v, score: similarity(q, key(v)) })).filter(x => x.score >= need));
     if (scored.length) return scored;
   }
   // "Not found" is only honest if the database actually answered
@@ -289,6 +295,16 @@ const WRONG_SCRIPT = {
   Punjabi: /[\u0900-\u0963\u0970-\u09FF\u0A80-\u0DFF\u0600-\u06FF]/
 };
 
+// Hindi must be mostly Devanagari and Punjabi mostly Gurmukhi, not Roman letters
+const NATIVE = { Hindi: /[\u0900-\u097F]/g, Punjabi: /[\u0A00-\u0A7F]/g };
+function wrongScript(text, lang) {
+  if (WRONG_SCRIPT[lang].test(text)) return true;
+  if (!NATIVE[lang]) return false;
+  const native = (text.match(NATIVE[lang]) || []).length;
+  const latin = (text.match(/[A-Za-z]/g) || []).length;
+  return latin > native * 0.2;
+}
+
 const cache = new Map();
 
 async function explain(shabad, lang, deadline) {
@@ -301,6 +317,7 @@ async function explain(shabad, lang, deadline) {
   const prompt = `You explain Gurbani with humility. Below is a complete, verified Shabad with published translations.
 Write in ${LANGUAGE_RULE[lang]}.
 Rules:
+- Write "saransh", "arth" and "bhav" ONLY in ${LANGUAGE_RULE[lang]}, even if other scripts appear below.
 - Explain ONLY these lines. Stay close to the published translations.
 - Do not quote, add or rewrite any Gurbani line. Do not mention an Ang, Raag or author.
 - Do not promise cures, wealth or results.
@@ -323,9 +340,9 @@ ${body}`;
     },
     required: ['saransh', 'lines']
   };
-  const wrong = WRONG_SCRIPT[lang];
+  const wrong = t => wrongScript(t, lang);
   const usable = o => !!o?.saransh && Array.isArray(o.lines);
-  const clean = o => !wrong.test(o.saransh) && !o.lines.some(l => wrong.test(l.arth + l.bhav));
+  const clean = o => !wrong(o.saransh) && !o.lines.some(l => wrong(l.arth + l.bhav));
   let out = await gemini(prompt, schema, deadline);
   if (!usable(out)) throw new Error('Incomplete meaning');
   if (!clean(out) && deadline - Date.now() > 20000) {
@@ -333,8 +350,8 @@ ${body}`;
     if (usable(again)) out = again;
   }
   // Anything still mixed is dropped; the published translation is shown in its place
-  out.lines = out.lines.filter(l => !wrong.test(l.arth + l.bhav));
-  if (wrong.test(out.saransh)) out.saransh = FALLBACK[lang];
+  out.lines = out.lines.filter(l => !wrong(l.arth + l.bhav));
+  if (wrong(out.saransh)) out.saransh = FALLBACK[lang];
   if (cache.size > 300) cache.delete(cache.keys().next().value);
   cache.set(cacheKey, out);
   return out;
