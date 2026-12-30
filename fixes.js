@@ -97,6 +97,15 @@
     const drawReflection = window.renderReflection;
     window.renderReflection = function (d) {
       drawReflection({ ...d, source: d.source || 'Source not verified' });
+      // Point to the line the person searched for, because a Shabad often starts elsewhere
+      (d.verses || []).forEach((v, i) => {
+        const row = v.isAsked && resVersesContainer.children[i];
+        if (!row) return;
+        const tag = document.createElement('span');
+        tag.textContent = 'You searched for this line';
+        tag.style.cssText = 'display:inline-block;padding:2px 8px;border-radius:999px;background:#1C2E4A;color:#FAF6F0;font-size:12px;font-weight:600';
+        row.firstElementChild.appendChild(tag);
+      });
       const old = isShabad(d) && !idOf(d);
       let warn = document.getElementById('oldResultWarning');
       if (!warn) {
@@ -126,7 +135,7 @@
         lines.map(v => `*${v.originalLine}*\n${v.literalArth}`).join('\n\n'),
         short,
         '_Gurbani text: BaniDB. Meaning is AI-assisted; please verify with a trusted scholar._',
-        `Full Shabad: ${SITE}?s=${idOf(d)}&l=${encodeURIComponent(d.language || selectedLanguage)}`
+        `Full Shabad: ${SITE}?s=${idOf(d)}&l=${encodeURIComponent(d.language || selectedLanguage)}&t=${encodeURIComponent(d.title)}`
       ].join('\n\n');
       window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
       showToast('Opening WhatsApp');
@@ -153,6 +162,9 @@
     privacy.style.cssText = 'font-size:12px;margin-top:8px;color:#1C2E4A';
     privacy.textContent = 'What you search is sent to BaniDB to find the Shabad, and may be sent to Google Gemini to write the meaning. Please do not enter personal details.';
     shabadInput.insertAdjacentElement('afterend', privacy);
+
+    // ---- The text sent must match the button that was tapped
+    SAMPLE_SHABADS.parhar = 'Dukh Parhar Sukh Ghar Lai Jaye #5';
 
     // ---- Input limit (M7)
     shabadInput.maxLength = 600;
@@ -187,7 +199,7 @@
     const p = new URLSearchParams(location.search);
     if (/^\d+(\.\d+)?$/.test(p.get('s') || '')) {
       if (['English', 'Hindi', 'Punjabi', 'Hinglish'].includes(p.get('l'))) window.setLanguageUI(p.get('l'));
-      window.analyzeShabad('#' + p.get('s'), true);
+      window.analyzeShabad(`${(p.get('t') || '').replace(/[^A-Za-z ]/g, '').slice(0, 120)} #${p.get('s')}`.trim(), true);
     }
   }
 
