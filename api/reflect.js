@@ -1,5 +1,34 @@
-// Serverless function (e.g., Vercel / Netlify Edge or Node handler)
-// Keeps GEMINI_API_KEY strictly on the server so it is never exposed to Sangat.
+// Serverless function (Vercel)
+// Keeps GEMINI_API_KEY strictly on the server with retry & fallback model support.
+
+export const config = {
+  maxDuration: 60
+};
+
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+
+async function callGemini(payload, apiKey) {
+  let last;
+  for (const model of MODELS) {
+    for (let i = 0; i < 2; i++) {
+      last = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          body: JSON.stringify(payload)
+        }
+      );
+      if (last.ok) return last;
+      if (![429, 500, 503].includes(last.status)) return last;
+      await new Promise(r => setTimeout(r, 1000 * (i + 1)));
+    }
+  }
+  return last;
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -81,12 +110,7 @@ Strictly return valid JSON matching the schema.`;
       }
     };
 
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const upstream = await fetch(apiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
+    const upstream = await callGemini(payload, apiKey);
 
     if (!upstream.ok) {
       const errText = await upstream.text();
