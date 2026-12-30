@@ -172,7 +172,42 @@ async function findByTheme(text) {
   return bestPerShabad(hits.map(v => ({ v, score: 1 }))).slice(0, 5);
 }
 
-const lineRoman = v => (v.transliteration?.english || '').replace(/\(n\)/g, 'n').replace(/\s*\|\|.*$/, '').trim();
+// BaniDB writes ਦ as "dh" and starts lines in lower case. Make it easier to read: "Dukh bhanjan teraa naam"
+function lineRoman(v) {
+  const words = (v.transliteration?.english || '').replace(/\((n|h)\)/g, '$1').replace(/\s*\|\|.*$/, '').trim()
+    .toLowerCase().split(/\s+/);
+  const gur = v.verse.unicode.replace(/[॥੦-੯]/g, ' ').trim().split(/\s+/);
+  const text = words.map((w, i) =>
+    words.length === gur.length && /ਦ/.test(gur[i]) && !/ਧ/.test(gur[i]) ? w.replace(/dh/g, 'd') : w).join(' ');
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+const titleCase = t => t.replace(/(^|\s)([a-z])/g, (m, a, b) => a + b.toUpperCase());
+
+// The names Sangat know these Shabads by
+const KNOWN_NAMES = {
+  1: 'Aad Sach Jugaad Sach', 5: 'Dukh Parhar Sukh Ghar Lai Jaye', 129: 'Lakh Khushian Patshahian',
+  690: 'Dukh Bhanjan Tera Naam', 2333: 'Mera Baid Guru Govinda'
+};
+
+// The heading is the line the person asked for, not the Rahao or the first line
+function pickTitle(shabad, asked, verseId) {
+  const name = asked.replace(/\(?[^()]*#[\d.]+\)?\s*$/, m => (m.trim().startsWith('(') ? '' : m.replace(/#[\d.]+/, ''))).trim();
+  const known = KNOWN_NAMES[shabad.info.shabadId];
+  const askedKey = /[a-z]/i.test(name) ? romKey(name) : '';
+  const body = shabad.lines.filter(l => !l.heading);
+  let line = askedKey ? null : body.find(l => l.v.verseId === verseId);
+  if (askedKey) {
+    const best = body.map(l => ({ l, score: similarity(askedKey, romKey(l.v.transliteration?.english || '')) }))
+      .sort((a, b) => b.score - a.score)[0];
+    if (best && best.score >= 0.7) line = best.l;
+    line = line || body.find(l => l.v.verseId === verseId);
+  }
+  const fits = l => similarity(romKey(known), romKey(l.v.transliteration?.english || '')) >= 0.7;
+  if (!line && known && !name) line = body.find(fits);
+  const useKnown = known && line && fits(line);
+  const shown = line || body.find(l => l.rahao) || body[0] || shabad.lines[0];
+  return { title: useKnown ? known : titleCase(lineRoman(shown.v)), line };
+}
 
 function describeSource(info, token) {
   const place = info.pageNo ? `${info.source?.sourceId === 'G' ? 'Ang' : 'Page'} ${info.pageNo}` : '';
@@ -182,7 +217,7 @@ function describeSource(info, token) {
 }
 
 const toChoice = ({ v }) => ({
-  title: lineRoman(v),
+  title: titleCase(lineRoman(v)),
   source: describeSource(v, `${v.shabadId}.${v.verseId}`),
   summary: `${v.verse.unicode} ${v.translation?.en?.bdb || ''}`.trim()
 });
@@ -378,15 +413,15 @@ const HEADING = {
   Punjabi: 'ਸਿਰਲੇਖ: ਰਾਗ, ਰਚਨਾਕਾਰ ਜਾਂ ਮੰਗਲਾਚਰਨ।', Hinglish: 'Heading: Raag, rachna karne wale ya mangalacharan.'
 };
 
-async function buildReflection(id, verseId, lang, deadline) {
+async function buildReflection(id, verseId, lang, deadline, asked) {
   const shabad = await loadShabad(id, verseId);
   if (!shabad) return null;
   let ai = null;
   try { ai = await explain(shabad, lang, deadline); } catch (e) { console.error('Meaning failed:', e.message); }
   const byIndex = new Map((ai?.lines || []).map(l => [l.i, l]));
-  const main = shabad.lines.find(l => l.rahao) || shabad.lines.find(l => !l.heading) || shabad.lines[0];
+  const { title, line: askedLine } = pickTitle(shabad, asked, verseId);
   return {
-    title: lineRoman(main.v),
+    title,
     source: describeSource(shabad.info, shabad.token),
     theme: shabad.info.raag?.english || '',
     coreMessage: [ai ? ai.saransh : FALLBACK[lang], shabad.cut ? PART_NOTE[lang] : '', NOTE[lang]]
@@ -398,6 +433,7 @@ async function buildReflection(id, verseId, lang, deadline) {
         originalLine: l.text,
         transliteration: lineRoman(l.v),
         isRahao: l.rahao,
+        isAsked: l === askedLine,
         literalArth: l.heading ? '' : (m?.arth || published),
         detailedMeaning: l.heading ? HEADING[lang] : (m?.bhav || published)
       };
@@ -603,7 +639,7 @@ export default async function handler(req, res) {
       verseId = found[0].v.verseId;
     }
 
-    const reflection = await buildReflection(id, verseId, lang, deadline);
+    const reflection = await buildReflection(id, verseId, lang, deadline, query);
     if (!reflection) {
       const [title, body] = NOT_FOUND[lang];
       return res.status(200).json(message(title, 'No match in BaniDB', body));
