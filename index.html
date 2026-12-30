@@ -119,6 +119,7 @@
         <!-- Session API Key Toggle (never hardcoded) -->
         <button
           id="apiKeyToggleBtn"
+          style="display:none"
           type="button"
           title="Configure Gemini API key for this session"
           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-navy/15 bg-cream hover:border-saffron hover:bg-saffron/5 text-navy text-xs sm:text-sm font-medium transition-colors cursor-pointer shrink-0"
@@ -1242,8 +1243,7 @@ Har Har Naam Aukhadh Mukh Deve Kaate Jam Ki Fandha.)`
           setLoading(false);
           resultsSection.classList.add('hidden');
           disambiguationSection.classList.add('hidden');
-          showStatus('This Shabad is not in the offline Demo Preview yet. Click "API Key" above to enter your Gemini API key for this session, or try one of the quick-load buttons.');
-          return;
+          showStatus('Bahut Sangat is waqt jud rahi hai. Kripya ek minute baad dobara koshish karein.');;
         }
         disambiguationSection.classList.add('hidden');
         currentReflection = {
@@ -1258,7 +1258,7 @@ Har Har Naam Aukhadh Mukh Deve Kaate Jam Ki Fandha.)`
         resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         saveBtnLabel.textContent = 'Save to Reflections';
         setLoading(false);
-        showToast('Demo Preview (Hinglish) loaded — add Gemini API key for live AI');
+        showToast('Saved sample dikhaya ja raha hai.');
         return;
       }
 
