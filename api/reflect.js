@@ -184,7 +184,7 @@ const toChoice = ({ v }) => ({
 // ---------------------------------------------------------------- build the result
 
 // Headings: "ਸੋਰਠਿ ਮਹਲਾ ੫", or a single word such as "ਪਉੜੀ" or "ਸਲੋਕੁ"
-const isHeading = t => (/ਮਹਲਾ|ਮਃ|ਪ੍ਰਸਾਦਿ/.test(t) && !/ਸਤਿ ਨਾਮੁ/.test(t)) ||
+const isHeading = t => /ਪਾ?ਤਿ?ਸਾਹੀ\s*[੦-੯]+\s*॥?\s*$|^ਪਉੜੀ\s+[੦-੯]+/.test(t) || (/ਮਹਲਾ|ਮਃ|ਪ੍ਰਸਾਦਿ/.test(t) && !/ਸਤਿ ਨਾਮੁ/.test(t)) ||
   (!/[੦-੯]|ਰਹਾਉ/.test(t) && t.replace(/॥/g, ' ').trim().split(/\s+/).length === 1);
 
 // The Rahao unit is every line since the previous numbered stanza, up to the line marked Rahao
@@ -213,21 +213,33 @@ function pickPart(verses, verseId) {
     parts[parts.length - 1].push(v);
     if (closes(v) && verses.slice(i + 1).some(closes)) parts.push([]);
   });
-  if (parts.length === 1) return { part: verses, token: '' };
-  const part = parts.find(p => p.some(v => v.verseId === verseId)) || parts[0];
-  return { part, token: part[0].verseId };
+  const holds = p => p.some(v => v.verseId === verseId);
+  let part = parts.find(holds) || parts[0];
+  let token = parts.length > 1 ? part[0].verseId : '';
+  // Long Banis (Anand Sahib, for example): show the whole pauri that holds the matched line
+  if (part.length > MAX_LINES && holds(part)) {
+    const stanzas = [[]];
+    part.forEach((v, i) => {
+      stanzas[stanzas.length - 1].push(v);
+      if (/॥[੦-੯]+॥/.test(v.verse.unicode) && i < part.length - 1) stanzas.push([]);
+    });
+    part = stanzas.find(holds);
+    token = part[0].verseId;
+    return { part, token, excerpt: true };
+  }
+  return { part, token, excerpt: false };
 }
 
 async function loadShabad(id, verseId) {
   const j = await fetchJson(`${API}/shabads/${id}`);
-  const { part: verses, token } = pickPart(j.verses || [], verseId);
+  const { part: verses, token, excerpt } = pickPart(j.verses || [], verseId);
   if (!verses.length || !j.shabadInfo) return null;
   const lines = verses.slice(0, MAX_LINES).map(v => ({
     v, text: v.verse.unicode, heading: isHeading(v.verse.unicode), rahao: false
   }));
   markRahao(lines);
   const info = { ...j.shabadInfo, shabadId: id, pageNo: verses[0].pageNo || j.shabadInfo.pageNo };
-  return { info, token: token ? `${id}.${token}` : String(id), lines, cut: verses.length > MAX_LINES };
+  return { info, token: token ? `${id}.${token}` : String(id), lines, cut: excerpt || verses.length > MAX_LINES };
 }
 
 const LANGUAGE_RULE = {
@@ -340,6 +352,10 @@ const FALLBACK = {
   Punjabi: 'ਵਿਸਥਾਰ ਨਾਲ ਅਰਥ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹਨ। ਹੇਠਾਂ ਗੁਰਬਾਣੀ ਪਾਠ ਅਤੇ ਪ੍ਰਕਾਸ਼ਿਤ ਅਨੁਵਾਦ ਹੈ।',
   Hinglish: 'Detailed arth abhi available nahi hai. Neeche Gurbani text aur published English translation diya gaya hai.'
 };
+const PART_NOTE = {
+  English: 'This is one part of a longer Bani.', Hindi: 'यह एक लंबी बाणी का एक भाग है।',
+  Punjabi: 'ਇਹ ਇੱਕ ਲੰਮੀ ਬਾਣੀ ਦਾ ਇੱਕ ਹਿੱਸਾ ਹੈ।', Hinglish: 'Yeh ek lambi Bani ka ek hissa hai.'
+};
 const HEADING = {
   English: 'Heading: names the Raag, author or invocation.', Hindi: 'शीर्षक: राग, रचयिता या मंगलाचरण।',
   Punjabi: 'ਸਿਰਲੇਖ: ਰਾਗ, ਰਚਨਾਕਾਰ ਜਾਂ ਮੰਗਲਾਚਰਨ।', Hinglish: 'Heading: Raag, rachna karne wale ya mangalacharan.'
@@ -356,7 +372,7 @@ async function buildReflection(id, verseId, lang, deadline) {
     title: lineRoman(main.v),
     source: describeSource(shabad.info, shabad.token),
     theme: shabad.info.raag?.english || '',
-    coreMessage: [ai ? ai.saransh : FALLBACK[lang], shabad.cut ? `(First ${MAX_LINES} lines shown.)` : '', NOTE[lang]]
+    coreMessage: [ai ? ai.saransh : FALLBACK[lang], shabad.cut ? PART_NOTE[lang] : '', NOTE[lang]]
       .filter(Boolean).join('\n\n'),
     verses: shabad.lines.map((l, i) => {
       const published = dbMeaning(l.v, lang);
@@ -480,9 +496,16 @@ Text: ${JSON.stringify(text.slice(0, 300))}`,
     );
     return out?.distress === true;
   } catch (e) {
-    return false;
+    return null; // could not check: the caller adds a gentle help line
   }
 }
+
+const HELP_LINE = {
+  English: 'If you are going through a hard time, please talk to someone today. Philippines: 1553. India: 14416. Other countries: findahelpline.com. In danger: your local emergency number.',
+  Hinglish: 'Agar aap mushkil waqt se guzar rahe hain, toh aaj hi kisi se baat karein. Philippines: 1553. India: 14416. Baaki desh: findahelpline.com. Khatre mein: local emergency number.',
+  Hindi: 'अगर आप कठिन समय से गुज़र रहे हैं, तो आज ही किसी से बात करें। फ़िलीपींस: 1553। भारत: 14416। अन्य देश: findahelpline.com। ख़तरे में: स्थानीय आपातकालीन नंबर।',
+  Punjabi: 'ਜੇ ਤੁਸੀਂ ਔਖੇ ਸਮੇਂ ਵਿੱਚੋਂ ਲੰਘ ਰਹੇ ਹੋ, ਤਾਂ ਅੱਜ ਹੀ ਕਿਸੇ ਨਾਲ ਗੱਲ ਕਰੋ। ਫਿਲੀਪੀਨਜ਼: 1553। ਭਾਰਤ: 14416। ਹੋਰ ਦੇਸ਼: findahelpline.com। ਖ਼ਤਰੇ ਵਿੱਚ: ਸਥਾਨਕ ਐਮਰਜੈਂਸੀ ਨੰਬਰ।'
+};
 
 const MEDICAL = /\b(chemo\w*|cancer|insulin|medicine|medication|dawai|dawa|treatment|ilaaj|ilaj|surgery|dialysis)\b/i;
 const MEDICAL_TEXT = {
@@ -545,16 +568,15 @@ export default async function handler(req, res) {
           if (found.length) break;
         }
       }
-      if (!found.length && await soundsDistressed(query)) {
-        return res.status(200).json(message(SUPPORT_TITLE[lang], SUPPORT_SOURCE, SUPPORT[lang]));
-      }
-      if (!found.length && MEDICAL.test(query)) {
-        const [title, body] = MEDICAL_TEXT[lang];
-        return res.status(200).json(message(title, 'Health note', body));
-      }
       if (!found.length) {
+        const distressed = await soundsDistressed(query);
+        if (MEDICAL.test(query)) {
+          const [title, body] = MEDICAL_TEXT[lang];
+          return res.status(200).json(message(title, 'Health note', distressed === false ? body : `${body}\n\n${SUPPORT[lang]}`));
+        }
+        if (distressed) return res.status(200).json(message(SUPPORT_TITLE[lang], SUPPORT_SOURCE, SUPPORT[lang]));
         const [title, body] = NOT_FOUND[lang];
-        return res.status(200).json(message(title, 'No match in BaniDB', body));
+        return res.status(200).json(message(title, 'No match in BaniDB', distressed === null ? `${body}\n\n${HELP_LINE[lang]}` : body));
       }
       const close = isTheme ? found : found.filter(x => x.score >= 0.8 && x.score >= found[0].score - 0.2).slice(0, 5);
       if (close.length > 1) {
