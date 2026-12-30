@@ -172,14 +172,19 @@ async function findByTheme(text) {
   return bestPerShabad(hits.map(v => ({ v, score: 1 }))).slice(0, 5);
 }
 
-// BaniDB writes ਦ as "dh" and starts lines in lower case. Make it easier to read: "Dukh bhanjan teraa naam"
+// Transliteration as BaniDB gives it, without its marks and starting with a capital letter
 function lineRoman(v) {
-  const words = (v.transliteration?.english || '').replace(/\((n|h)\)/g, '$1').replace(/\s*\|\|.*$/, '').trim()
-    .toLowerCase().split(/\s+/);
+  const t = (v.transliteration?.english || '').replace(/\((n|h)\)/g, '$1').replace(/\s*\|\|.*$/, '').trim();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+// Headings use everyday spelling: "Tu Mera Pita", not "Too Meraa Pitaa"
+function headingRoman(v) {
+  const words = lineRoman(v).toLowerCase().split(/\s+/);
   const gur = v.verse.unicode.replace(/[॥੦-੯]/g, ' ').trim().split(/\s+/);
-  const text = words.map((w, i) =>
-    words.length === gur.length && /ਦ/.test(gur[i]) && !/ਧ/.test(gur[i]) ? w.replace(/dh/g, 'd') : w).join(' ');
-  return text.charAt(0).toUpperCase() + text.slice(1);
+  return titleCase(words.map((w, i) => {
+    if (words.length === gur.length && /ਦ/.test(gur[i]) && !/ਧ/.test(gur[i])) w = w.replace(/dh/g, 'd');
+    return w.replace(/oo/g, 'u').replace(/aa$/, 'a').replace(/ee$/, 'i');
+  }).join(' '));
 }
 const titleCase = t => t.replace(/(^|\s)([a-z])/g, (m, a, b) => a + b.toUpperCase());
 
@@ -206,18 +211,18 @@ function pickTitle(shabad, asked, verseId) {
   if (!line && known && !name) line = body.find(fits);
   const useKnown = known && line && fits(line);
   const shown = line || body.find(l => l.rahao) || body[0] || shabad.lines[0];
-  return { title: useKnown ? known : titleCase(lineRoman(shown.v)), line };
+  return { title: useKnown ? known : headingRoman(shown.v), line };
 }
 
 function describeSource(info, token) {
   const place = info.pageNo ? `${info.source?.sourceId === 'G' ? 'Ang' : 'Page'} ${info.pageNo}` : '';
-  const raag = /^no raag$/i.test(info.raag?.english || '') ? '' : info.raag?.english;
+  const raag = { 'No Raag': '', Jap: 'Japji Sahib' }[info.raag?.english] ?? info.raag?.english;
   return [info.source?.english, place, raag, info.writer?.english, `#${token || info.shabadId}`]
     .filter(Boolean).join(' · ');
 }
 
 const toChoice = ({ v }) => ({
-  title: titleCase(lineRoman(v)),
+  title: headingRoman(v),
   source: describeSource(v, `${v.shabadId}.${v.verseId}`),
   summary: `${v.verse.unicode} ${v.translation?.en?.bdb || ''}`.trim()
 });
@@ -356,6 +361,8 @@ Rules:
 - Explain ONLY these lines. Stay close to the published translations.
 - Do not quote, add or rewrite any Gurbani line. Do not mention an Ang, Raag or author.
 - Do not promise cures, wealth or results.
+- Use everyday words. Do not carry a Punjabi word over if it means something else in Hindi ("ਆਹਰ" means effort, not "aahar", food).
+- Read each sentence again before you answer. Fix spelling, and any sentence that does not make sense.
 - "saransh": the message of the whole Shabad in 2 short paragraphs.
 - "lines": one entry per numbered line, with the same number in "i". "arth" is the literal meaning. "bhav" is the deeper meaning in 1 or 2 sentences.
 
