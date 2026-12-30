@@ -195,6 +195,101 @@
       }
     });
 
+    // ---- Easier to read (found by going through the app as a visitor)
+    const showId = t => t.replace(/ · #[\d.]+$/, '');
+    const box = resVersesContainer.parentElement;
+    const samples = {
+      dukh: 'Dukh Bhanjan Tera Naam', vaid: 'Mera Baid Guru Govinda'
+    };
+    for (const k in samples) {
+      const b = document.querySelector(`.sample-btn[data-sample="${k}"]`);
+      if (b) b.textContent = samples[k];
+    }
+    const extra = document.createElement('style');
+    extra.textContent = '#resultsSection,#disambiguationSection{scroll-margin-top:96px}' +
+      '#resVersesContainer>div{scroll-margin-top:96px}' +
+      '#resCoreMessage a{color:#A34A08;text-decoration:underline;font-weight:700}';
+    document.head.appendChild(extra);
+
+    // The label above the summary, and the small label above the heading
+    const leaf = re => [...resultsSection.querySelectorAll('*')].find(e => !e.children.length && re.test(e.textContent.trim()));
+    const summaryLabel = leaf(/^Overall Meaning/i);
+    const refLabel = leaf(/^Shabad Reference$/i);
+    const mainLabel = [...resultsSection.querySelectorAll('h3')].find(e => /Detailed Shabad Reflection/.test(e.textContent));
+
+    const goTo = document.createElement('button');
+    goTo.type = 'button';
+    goTo.textContent = 'Go to your line ↓';
+    goTo.style.cssText = 'margin-top:12px;padding:8px 14px;border-radius:10px;border:1px solid #FAF6F0;background:transparent;color:#FAF6F0;font-size:14px;font-weight:600;cursor:pointer';
+    resSource.insertAdjacentElement('afterend', goTo);
+
+    const draw2 = window.renderReflection;
+    window.renderReflection = function (d) {
+      draw2(d);
+      const shabad = isShabad(d);
+      resSource.textContent = showId(resSource.textContent);
+      box.style.display = shabad ? '' : 'none';
+      listenBtn.style.display = shabad ? '' : 'none';
+      for (const e of [summaryLabel, refLabel, mainLabel]) if (e) e.style.display = shabad ? '' : 'none';
+
+      // Headings such as "Sorath mahalaa 5" are not panktis: no number, no "deep meaning"
+      let n = 0;
+      let mine = null;
+      (d.verses || []).forEach((v, i) => {
+        const row = resVersesContainer.children[i];
+        const label = row.querySelector('span');
+        const line = row.children[1];
+        line.textContent = line.textContent.replace(/ (॥)/g, '\u00a0$1');
+        if (v.isAsked) mine = row;
+        if (v.literalArth === '' && idOf(d)) {
+          label.textContent = 'Heading';
+          row.lastElementChild.textContent = v.detailedMeaning.replace(/^[^:：]{3,12}:\s*/, '');
+          row.lastElementChild.style.fontSize = '13px';
+        } else {
+          label.textContent = `Pankti ${++n}`;
+        }
+      });
+      goTo.style.display = mine && n > 3 ? '' : 'none';
+      goTo.onclick = () => mine.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Phone numbers and the help site can be tapped
+      if (!shabad) {
+        const text = resCoreMessage.textContent;
+        resCoreMessage.textContent = '';
+        text.split(/(0919-057-1553|\b1553\b|\b14416\b|findahelpline\.com)/).forEach(part => {
+          if (/^(0919-057-1553|1553|14416|findahelpline\.com)$/.test(part)) {
+            const a = document.createElement('a');
+            a.textContent = part;
+            a.href = part.includes('.com') ? 'https://findahelpline.com' : 'tel:' + part.replace(/-/g, '');
+            resCoreMessage.appendChild(a);
+          } else resCoreMessage.appendChild(document.createTextNode(part));
+        });
+      }
+    };
+
+    const choices2 = window.renderDisambiguation;
+    window.renderDisambiguation = function (list) {
+      choices2(list);
+      [...disambiguationList.children].forEach(b => {
+        const [source, summary] = b.querySelectorAll('p');
+        source.textContent = showId(source.textContent);
+        summary.style.whiteSpace = 'pre-line';
+        summary.textContent = summary.textContent.replace(/॥\s+(?=[A-Za-z])/, '॥\n');
+      });
+    };
+
+    // No codes in the search box, and results open just below the header
+    const search2 = window.analyzeShabad;
+    window.analyzeShabad = async function (...args) {
+      const run = search2(...args);
+      shabadInput.value = shabadInput.value.replace(/\s*#[\d.]+\s*$/, '');
+      await run;
+      const target = [resultsSection, disambiguationSection].find(e => !e.classList.contains('hidden'));
+      if (target) {
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 96, behavior: 'instant' });
+      }
+    };
+
     // ---- Open a shared Shabad directly: /?s=129&l=English
     const p = new URLSearchParams(location.search);
     if (/^\d+(\.\d+)?$/.test(p.get('s') || '')) {
